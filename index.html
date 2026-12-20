@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phòng Thực Hành: Trách Nhiệm Với Gia Đình</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .tab-active {
+            background-color: #2563eb;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+        }
+        .tab-inactive {
+            background-color: white;
+            color: #475569;
+        }
+        .tab-inactive:hover {
+            background-color: #f1f5f9;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header & Student Info Bar -->
+    <header class="bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-white/20 p-2.5 rounded-xl backdrop-blur-sm">
+                        <svg class="w-7 h-7 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-blue-200">Hoạt động trải nghiệm, hướng nghiệp</span>
+                        <h1 class="text-xl md:text-2xl font-bold leading-tight">Phòng Thực Hành: Trách Nhiệm Với Gia Đình</h1>
+                    </div>
+                </div>
+
+                <!-- Student Info Inputs -->
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-white/10 p-2 rounded-xl backdrop-blur-sm border border-white/20">
+                    <input type="text" id="studentName" placeholder="Họ và tên học sinh..." 
+                        class="bg-white text-slate-800 text-sm rounded-lg px-3 py-1.5 w-full sm:w-48 focus:outline-none focus:ring-2 focus:ring-amber-400 placeholder-slate-400 font-medium">
+                    <input type="text" id="studentClass" placeholder="Lớp (VD: 12A1)" 
+                        class="bg-white text-slate-800 text-sm rounded-lg px-3 py-1.5 w-full sm:w-28 focus:outline-none focus:ring-2 focus:ring-amber-400 placeholder-slate-400 font-medium">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="bg-white border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between text-xs font-medium text-slate-600">
+            <div class="flex items-center gap-2">
+                <span>Tiến độ hoàn thành bài thực hành:</span>
+                <span id="progressText" class="font-bold text-blue-600">0%</span>
+            </div>
+            <div class="w-48 sm:w-64 bg-slate-200 rounded-full h-2 overflow-hidden">
+                <div id="progressBar" class="bg-blue-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-6xl mx-auto w-full px-4 pt-6">
+        <div class="flex overflow-x-auto pb-2 gap-2 no-scrollbar" id="tabContainer">
+            <button onclick="switchTab('hd4')" id="btn-hd4" class="tab-active whitespace-nowrap px-4 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 border border-slate-200/60">
+                <span class="w-6 h-6 rounded-full bg-amber-400 text-slate-900 flex items-center justify-center text-xs font-bold">4</span>
+                Chăm sóc chu đáo
+            </button>
+            <button onclick="switchTab('hd5')" id="btn-hd5" class="tab-inactive whitespace-nowrap px-4 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 border border-slate-200">
+                <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs font-bold">5</span>
+                Giải quyết vấn đề
+            </button>
+            <button onclick="switchTab('hd6')" id="btn-hd6" class="tab-inactive whitespace-nowrap px-4 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 border border-slate-200">
+                <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs font-bold">6</span>
+                Tổ chức cuộc sống
+            </button>
+            <button onclick="switchTab('hd7')" id="btn-hd7" class="tab-inactive whitespace-nowrap px-4 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 border border-slate-200">
+                <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs font-bold">7</span>
+                Chi tiêu & Lối sống
+            </button>
+            <button onclick="switchTab('hd8')" id="btn-hd8" class="tab-inactive whitespace-nowrap px-4 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 border border-slate-200">
+                <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs font-bold">8</span>
+                Trách nhiệm người con
+            </button>
+            <button onclick="switchTab('eval')" id="btn-eval" class="tab-inactive whitespace-nowrap px-4 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 border border-slate-200">
+                <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>
+                Đánh giá cuối chủ đề
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="max-w-6xl mx-auto w-full px-4 py-6 flex-grow">
+
+        <!-- ==================== HOẠT ĐỘNG 4 ==================== -->
+        <section id="tab-hd4" class="tab-content space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-amber-100 text-amber-800 font-bold px-3 py-1 rounded-lg text-sm">HOẠT ĐỘNG 4</span>
+                    <h2 class="text-xl font-bold text-blue-700">Thể hiện sự chăm sóc chu đáo đến các thành viên trong gia đình</h2>
+                </div>
+
+                <!-- Nhiệm vụ 1 -->
+                <div class="space-y-6 mt-6">
+                    <h3 class="font-bold text-slate-800 text-lg border-l-4 border-blue-600 pl-3">1. Xác định cách xử lí các tình huống dưới đây:</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Tình huống 1 -->
+                        <div class="bg-amber-50/70 rounded-xl p-5 border border-amber-200 flex flex-col justify-between">
+                            <div>
+                                <span class="inline-block bg-amber-700 text-white text-xs font-bold px-2.5 py-1 rounded-md mb-2">Tình huống 1</span>
+                                <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                                    Mẹ An bị sốt phải nằm viện để truyền nước và tiêm kháng sinh, cần người nhà trực chiều tối nay để theo dõi thêm. Bố An cũng không khoẻ, em của An thì còn nhỏ nên cả hai đều không thể vào viện chăm mẹ được. Ngày mai, An có bài kiểm tra, vì có thói quen tuân thủ thời gian theo kế hoạch nên bạn cũng đã ôn bài, dù chưa kĩ. Vì lo cho bài kiểm tra của con nên mẹ bảo An không cần ở lại bệnh viện với mẹ.
+                                </p>
+                                <p class="text-sm font-semibold italic text-amber-900 mb-3">
+                                    Nếu là An, em sẽ làm gì để thể hiện sự chăm sóc mẹ chu đáo?
+                                </p>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Câu trả lời của em:</label>
+                                <textarea id="hd4_th1" rows="4" oninput="updateProgress()" placeholder="Nhập cách xử lí của em trong tình huống của An..." 
+                                    class="w-full rounded-xl border border-amber-300 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Tình huống 2 -->
+                        <div class="bg-amber-50/70 rounded-xl p-5 border border-amber-200 flex flex-col justify-between">
+                            <div>
+                                <span class="inline-block bg-amber-700 text-white text-xs font-bold px-2.5 py-1 rounded-md mb-2">Tình huống 2</span>
+                                <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                                    Cuối tuần, bà nội Phương phải về quê vì có đám giỗ. Phương đã có dự định cùng nhóm sưu tầm tư liệu cho dự án về môi trường. Bố mẹ Phương lại có việc bất khả kháng. Vì thế, bố mẹ dự định thuê xe chở bà về quê nhưng lại rất lo lắng khi bà về một mình mà không có ai đi cùng.
+                                </p>
+                                <p class="text-sm font-semibold italic text-amber-900 mb-3">
+                                    Nếu là Phương, em sẽ làm gì để có thể chăm sóc bà chu đáo?
+                                </p>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Câu trả lời của em:</label>
+                                <textarea id="hd4_th2" rows="4" oninput="updateProgress()" placeholder="Nhập cách xử lí của em trong tình huống của Phương..." 
+                                    class="w-full rounded-xl border border-amber-300 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nhiệm vụ 2 & 3 -->
+                <div class="grid md:grid-cols-2 gap-6 mt-8 pt-6 border-t border-slate-100">
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-base border-l-4 border-blue-600 pl-3 mb-2">2. Sắm vai thể hiện sự chăm sóc chu đáo</h3>
+                        <p class="text-xs text-slate-500 mb-3">Ghi lại lời thoại hoặc hành động chính em sẽ thể hiện khi sắm vai 1 trong 2 tình huống trên:</p>
+                        <textarea id="hd4_nv2" rows="4" oninput="updateProgress()" placeholder="Ví dụ: Em sẽ nói với mẹ/bà như thế nào, chuẩn bị đồ đạc gì..." 
+                            class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-base border-l-4 border-blue-600 pl-3 mb-2">3. Chia sẻ những việc làm thực tế của em</h3>
+                        <p class="text-xs text-slate-500 mb-3">Kể lại những việc em đã làm để thể hiện sự chăm sóc chu đáo đến các thành viên trong gia đình:</p>
+                        <textarea id="hd4_nv3" rows="4" oninput="updateProgress()" placeholder="Ví dụ: Nấu cháo khi bố mẹ ốm, nhắc ông bà uống thuốc, hỏi thăm..." 
+                            class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== HOẠT ĐỘNG 5 ==================== -->
+        <section id="tab-hd5" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-amber-100 text-amber-800 font-bold px-3 py-1 rounded-lg text-sm">HOẠT ĐỘNG 5</span>
+                    <h2 class="text-xl font-bold text-blue-700">Thể hiện sự chủ động tham gia giải quyết những vấn đề nảy sinh trong gia đình</h2>
+                </div>
+
+                <!-- Bối cảnh -->
+                <div class="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-6">
+                    <h3 class="font-bold text-sky-900 text-base mb-2">1. Xây dựng kịch bản tương tác theo trường hợp dưới đây:</h3>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        Ông nội của Hiền bị ốm và phải nằm viện. Gia đình Hiền lúc này cần tiền đóng viện phí, bồi dưỡng cho ông, đồng thời cần người chăm sóc ông. Khi bàn cách giải quyết những vấn đề trên đã nảy sinh bất đồng ý kiến giữa bố và mẹ: <strong>bố muốn rút trước hạn sổ tiết kiệm</strong> để lấy tiền lo chi phí cho ông, <strong>mẹ lại muốn đi vay</strong> vì không muốn bị mất phần lãi suất tiết kiệm trong gần một năm; <strong>bố muốn mọi người trong nhà luân phiên chăm ông ở bệnh viện</strong>, <strong>mẹ thì cho rằng còn có những phương án khác</strong>, tuỳ thuộc vào tình hình sức khoẻ cụ thể của ông. Hiền muốn tham gia ý kiến với bố mẹ, còn em Hiền lại cho rằng đấy là việc riêng của bố mẹ.
+                    </p>
+                </div>
+
+                <!-- Kịch bản tương tác -->
+                <div class="space-y-4">
+                    <h4 class="font-bold text-slate-800 text-sm uppercase tracking-wider">Hoàn thiện lời thoại kịch bản (Phần gợi ý & Phần điền của học sinh):</h4>
+                    
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2.5 text-sm">
+                        <div class="flex gap-2"><span class="font-bold text-blue-700 min-w-[75px]">– Hiền:</span> <span>Đề đạt muốn tham gia ý kiến để bố mẹ tham khảo.</span></div>
+                        <div class="flex gap-2"><span class="font-bold text-slate-700 min-w-[75px]">– Bố:</span> <span>Khuyến khích các con có thể đưa ra ý kiến của mình.</span></div>
+                        <div class="flex gap-2"><span class="font-bold text-blue-700 min-w-[75px]">– Hiền:</span> <span>Về vấn đề tiền, bố mẹ nên cân nhắc xem rút tiền trước hạn hay đi vay có lợi hơn.</span></div>
+                        <div class="flex gap-2"><span class="font-bold text-rose-700 min-w-[75px]">– Mẹ:</span> <span>Đồng thuận với Hiền và phân tích dù có phải dùng sổ tiết kiệm thế chấp để vay vẫn lợi hơn.</span></div>
+                        <div class="flex gap-2"><span class="font-bold text-slate-700 min-w-[75px]">– Bố:</span> <span>Nêu vấn đề về chăm sóc ông.</span></div>
+                    </div>
+
+                    <!-- Phần HS điền tiếp -->
+                    <div class="space-y-3 mt-4">
+                        <div class="bg-white p-4 rounded-xl border-2 border-blue-100">
+                            <label class="block text-sm font-bold text-blue-700 mb-1">– Hiền: (Em hãy viết tiếp lời thoại đề xuất phương án chăm sóc ông)</label>
+                            <textarea id="hd5_hien" rows="2" oninput="updateProgress()" placeholder="Nhập lời thoại của Hiền..." 
+                                class="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border-2 border-emerald-100">
+                            <label class="block text-sm font-bold text-emerald-700 mb-1">– Em Hiền: (Em hãy viết lời thoại thay đổi thái độ, cùng tham gia đóng góp ý kiến)</label>
+                            <textarea id="hd5_emhien" rows="2" oninput="updateProgress()" placeholder="Nhập lời thoại của em Hiền..." 
+                                class="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border-2 border-rose-100">
+                            <label class="block text-sm font-bold text-rose-700 mb-1">– Mẹ: (Em hãy viết lời thoại của mẹ tổng hợp ý kiến và chốt phương án phù hợp)</label>
+                            <textarea id="hd5_me" rows="2" oninput="updateProgress()" placeholder="Nhập lời thoại của mẹ..." 
+                                class="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nhiệm vụ 2 -->
+                <div class="mt-8 pt-6 border-t border-slate-100">
+                    <h3 class="font-bold text-slate-800 text-base border-l-4 border-blue-600 pl-3 mb-2">
+                        2. Chuẩn bị ý kiến tham gia giải quyết vấn đề nảy sinh trong gia đình Hiền
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-3">Tóm tắt các ý kiến đóng góp cụ thể của em (về tài chính và phân công chăm sóc ông):</p>
+                    <textarea id="hd5_nv2" rows="3" oninput="updateProgress()" placeholder="Nhập các ý kiến chuẩn bị của em..." 
+                        class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== HOẠT ĐỘNG 6 ==================== -->
+        <section id="tab-hd6" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-amber-100 text-amber-800 font-bold px-3 py-1 rounded-lg text-sm">HOẠT ĐỘNG 6</span>
+                    <h2 class="text-xl font-bold text-blue-700">Thể hiện vai trò, trách nhiệm của bản thân trong việc tổ chức cuộc sống gia đình</h2>
+                </div>
+
+                <!-- Nhiệm vụ 1 -->
+                <div class="mt-4">
+                    <h3 class="font-bold text-slate-800 text-base border-l-4 border-blue-600 pl-3 mb-3">
+                        1. Lựa chọn một hoạt động thể hiện vai trò, trách nhiệm của bản thân:
+                    </h3>
+                    <div class="grid sm:grid-cols-2 gap-3 mb-4">
+                        <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-blue-50/50 transition">
+                            <input type="radio" name="hd6_choice" value="Trang trí, dọn dẹp nhà cửa, sắp xếp đồ dùng, vật dụng trong gia đình" onchange="updateProgress()" class="mt-1 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm font-medium text-slate-700">Trang trí, dọn dẹp nhà cửa, sắp xếp đồ dùng, vật dụng trong gia đình.</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-blue-50/50 transition">
+                            <input type="radio" name="hd6_choice" value="Tổ chức sinh nhật cho người thân trong gia đình" onchange="updateProgress()" class="mt-1 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm font-medium text-slate-700">Tổ chức sinh nhật cho người thân trong gia đình.</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-blue-50/50 transition">
+                            <input type="radio" name="hd6_choice" value="Thực hiện kế hoạch chi tiêu và mục tiêu tiết kiệm trong gia đình" onchange="updateProgress()" class="mt-1 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm font-medium text-slate-700">Thực hiện kế hoạch chi tiêu và mục tiêu tiết kiệm trong gia đình.</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-blue-50/50 transition">
+                            <input type="radio" name="hd6_choice" value="Tổ chức và thực hiện chăm sóc chu đáo người thân trong gia đình" onchange="updateProgress()" class="mt-1 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm font-medium text-slate-700">Tổ chức và thực hiện chăm sóc chu đáo người thân trong gia đình.</span>
+                        </label>
+                    </div>
+                    <input type="text" id="hd6_other" oninput="updateProgress()" placeholder="Hoặc nhập hoạt động khác của riêng em..." 
+                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <!-- Nhiệm vụ 2 -->
+                <div class="mt-8 pt-6 border-t border-slate-100">
+                    <h3 class="font-bold text-slate-800 text-base border-l-4 border-blue-600 pl-3 mb-2">
+                        2. Báo cáo kết quả thực hiện hoạt động
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-3">
+                        Gợi ý: Viết cảm xúc của bản thân và các thành viên trong gia đình; mô tả hình ảnh/video minh hoạ hoặc sản phẩm của hoạt động đã thực hiện.
+                    </p>
+                    <textarea id="hd6_report" rows="5" oninput="updateProgress()" placeholder="Viết báo cáo kết quả và cảm xúc của em cùng gia đình sau khi thực hiện hoạt động..." 
+                        class="w-full rounded-xl border border-slate-300 p-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== HOẠT ĐỘNG 7 ==================== -->
+        <section id="tab-hd7" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-amber-100 text-amber-800 font-bold px-3 py-1 rounded-lg text-sm">HOẠT ĐỘNG 7</span>
+                    <h2 class="text-xl font-bold text-blue-700">Phân tích ảnh hưởng của thu nhập thực tế, quyết định chi tiêu và lối sống đến chi phí sinh hoạt trong gia đình em</h2>
+                </div>
+
+                <div class="space-y-5 mt-6">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <label class="block font-bold text-slate-800 text-sm mb-1">
+                            1.1. Xác định thu nhập thực tế của gia đình; lối sống và các quyết định chi tiêu của gia đình em:
+                        </label>
+                        <textarea id="hd7_1" rows="3" oninput="updateProgress()" placeholder="Ví dụ: Nguồn thu nhập chính từ lương/kinh doanh; lối sống giản dị hay hiện đại; các khoản chi cố định và phát sinh..." 
+                            class="w-full rounded-lg border border-slate-300 bg-white p-3 text-sm mt-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <label class="block font-bold text-slate-800 text-sm mb-1">
+                            1.2. Tìm ra ảnh hưởng của các yếu tố này đến chi phí sinh hoạt trong gia đình em:
+                        </label>
+                        <textarea id="hd7_2" rows="3" oninput="updateProgress()" placeholder="Ví dụ: Quyết định mua sắm theo sở thích làm tăng chi phí; lối sống tiết kiệm điện nước giúp giảm hoá đơn hàng tháng..." 
+                            class="w-full rounded-lg border border-slate-300 bg-white p-3 text-sm mt-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <label class="block font-bold text-slate-800 text-sm mb-1">
+                            1.3 & 2. Trình bày kết quả phân tích và xác định những vấn đề cần điều chỉnh để chi phí sinh hoạt hợp lí hơn:
+                        </label>
+                        <textarea id="hd7_3" rows="4" oninput="updateProgress()" placeholder="Đề xuất các giải pháp điều chỉnh chi tiêu cho bản thân và gia đình (VD: hạn chế ăn ngoài, lập danh sách trước khi đi siêu thị...)" 
+                            class="w-full rounded-lg border border-slate-300 bg-white p-3 text-sm mt-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== HOẠT ĐỘNG 8 ==================== -->
+        <section id="tab-hd8" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-amber-100 text-amber-800 font-bold px-3 py-1 rounded-lg text-sm">HOẠT ĐỘNG 8</span>
+                    <h2 class="text-xl font-bold text-blue-700">Thể hiện trách nhiệm đối với gia đình</h2>
+                </div>
+
+                <div class="space-y-6 mt-4">
+                    <!-- Nhiệm vụ 1 -->
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-base border-l-4 border-blue-600 pl-3 mb-2">
+                            1. Suy ngẫm, đề xuất ý tưởng em muốn thể hiện là người con có trách nhiệm trong gia đình
+                        </h3>
+                        <p class="text-xs text-slate-500 mb-3">
+                            Ví dụ: Tổ chức sinh nhật cho người thân; Tổ chức kỉ niệm ngày cưới của bố mẹ; Tổ chức mừng thọ cho ông bà...
+                        </p>
+                        <textarea id="hd8_1" rows="3" oninput="updateProgress()" placeholder="Nêu ý tưởng cụ thể của em..." 
+                            class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+
+                    <!-- Nhiệm vụ 2 -->
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-base border-l-4 border-blue-600 pl-3 mb-2">
+                            2. Trình bày với gia đình về những dự định thể hiện là người con có trách nhiệm
+                        </h3>
+                        <textarea id="hd8_2" rows="3" oninput="updateProgress()" placeholder="Kế hoạch chi tiết (thời gian, công việc chuẩn bị, cách em trao đổi với bố mẹ/người thân)..." 
+                            class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+
+                    <!-- Nhiệm vụ 3 -->
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-base border-l-4 border-blue-600 pl-3 mb-2">
+                            3. Thực hiện ý tưởng và báo cáo kết quả
+                        </h3>
+                        <textarea id="hd8_3" rows="3" oninput="updateProgress()" placeholder="Ghi lại kết quả thực hiện và phản hồi của các thành viên trong gia đình..." 
+                            class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ĐÁNH GIÁ CUỐI CHỦ ĐỀ ==================== -->
+        <section id="tab-eval" class="tab-content hidden space-y-6">
+            <div class="bg-amber-50/60 rounded-2xl p-6 shadow-sm border-2 border-amber-200">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-extrabold text-amber-800 tracking-wide uppercase">ĐÁNH GIÁ CUỐI CHỦ ĐỀ</h2>
+                    <p class="text-sm text-slate-600 mt-1">Học sinh tự đánh giá mức độ đạt được của bản thân qua các tiêu chí sau:</p>
+                </div>
+
+                <div class="bg-white rounded-xl border border-amber-200 overflow-hidden shadow-sm">
+                    <div class="divide-y divide-slate-100" id="criteriaList">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Tổng kết mức độ -->
+                <div class="mt-6 bg-white p-5 rounded-xl border border-amber-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <span class="font-bold text-slate-800 text-base">Mức độ em đạt được chung toàn chủ đề:</span>
+                        <p class="text-xs text-slate-500">Tự động gợi ý dựa trên số tiêu chí đạt (hoặc em có thể tự chọn)</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="finalResult" value="Đạt" class="peer sr-only">
+                            <span class="px-5 py-2.5 rounded-xl border-2 border-slate-200 font-bold text-sm text-slate-600 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 peer-checked:text-emerald-700 inline-block transition">
+                                ✓ ĐẠT
+                            </span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="finalResult" value="Chưa đạt" class="peer sr-only">
+                            <span class="px-5 py-2.5 rounded-xl border-2 border-slate-200 font-bold text-sm text-slate-600 peer-checked:border-rose-600 peer-checked:bg-rose-50 peer-checked:text-rose-700 inline-block transition">
+                                ✕ CHƯA ĐẠT
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Nút xuất bài làm -->
+                <div class="mt-8 flex flex-wrap justify-center gap-4">
+                    <button onclick="openSummaryModal()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-blue-600/25 transition flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        Xem & Xuất Phiếu Thực Hành
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Navigation Controls -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 flex items-center justify-between">
+            <button onclick="prevTab()" id="prevBtn" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                ← Hoạt động trước
+            </button>
+            <button onclick="openSummaryModal()" class="text-sm font-semibold text-blue-600 hover:text-blue-800 underline">
+                Tổng hợp bài làm
+            </button>
+            <button onclick="nextTab()" id="nextBtn" class="px-4 py-2 rounded-xl bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                Hoạt động tiếp theo →
+            </button>
+        </div>
+    </footer>
+
+    <!-- Modal Xuất Phiếu Bài Tập -->
+    <div id="summaryModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-blue-700 text-white flex items-center justify-between">
+                <h3 class="font-bold text-lg">Phiếu Kết Quả Thực Hành Học Sinh</h3>
+                <button onclick="closeSummaryModal()" class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
+            </div>
+            
+            <div class="p-6 overflow-y-auto flex-grow space-y-4 text-sm" id="summaryContent">
+                <!-- Nội dung tổng hợp được sinh tự động -->
+            </div>
+
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <span id="copyToast" class="text-emerald-600 font-semibold text-xs opacity-0 transition-opacity">✓ Đã sao chép toàn bộ bài làm vào bộ nhớ tạm!</span>
+                <div class="flex gap-2 ml-auto">
+                    <button onclick="copyResult()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                        </svg>
+                        Sao chép để nộp bài
+                    </button>
+                    <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white font-semibold text-sm transition">
+                        In phiếu
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tabs = ['hd4', 'hd5', 'hd6', 'hd7', 'hd8', 'eval'];
+        let currentTabIndex = 0;
+
+        // Danh sách 9 tiêu chí đánh giá cuối chủ đề (Trang 40)
+        const evaluationCriteria = [
+            "Nêu được các việc làm thể hiện sự chủ động tham gia giải quyết những vấn đề nảy sinh trong gia đình.",
+            "Nêu được những việc làm thể hiện vai trò, trách nhiệm của bản thân trong việc tổ chức cuộc sống gia đình.",
+            "Nêu được các giá trị gia đình đối với cá nhân và xã hội.",
+            "Phân tích được ảnh hưởng của thu nhập thực tế, quyết định chi tiêu và lối sống đối với chi phí sinh hoạt trong gia đình.",
+            "Thể hiện được sự chủ động tham gia giải quyết những vấn đề nảy sinh trong gia đình.",
+            "Thể hiện được sự chăm sóc chu đáo đến các thành viên trong gia đình.",
+            "Thể hiện được vai trò, trách nhiệm của bản thân trong việc tổ chức cuộc sống gia đình.",
+            "Phân tích được ảnh hưởng của thu nhập thực tế, quyết định chi tiêu và lối sống đến chi phí sinh hoạt trong gia đình mình và điều chỉnh nếu chưa phù hợp.",
+            "Thực hiện được trách nhiệm của người con đối với gia đình."
+        ];
+
+        // Khởi tạo danh sách tiêu chí đánh giá
+        function renderCriteria() {
+            const container = document.getElementById('criteriaList');
+            container.innerHTML = evaluationCriteria.map((text, idx) => `
+                <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50 transition">
+                    <div class="flex items-start gap-2.5">
+                        <span class="text-amber-700 font-bold text-sm mt-0.5">–</span>
+                        <span class="text-sm text-slate-700 font-medium">${text}</span>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0 pl-5 sm:pl-0">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="crit_${idx}" value="Đạt" onchange="checkAutoResult(); updateProgress();" class="peer sr-only">
+                            <span class="px-3 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-500 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition">Đạt</span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="crit_${idx}" value="Chưa đạt" onchange="checkAutoResult(); updateProgress();" class="peer sr-only">
+                            <span class="px-3 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-500 peer-checked:bg-rose-600 peer-checked:text-white peer-checked:border-rose-600 transition">Chưa đạt</span>
+                        </label>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Tự động gợi ý kết quả Đạt/Chưa đạt chung
+        function checkAutoResult() {
+            let datCount = 0;
+            let answeredCount = 0;
+            evaluationCriteria.forEach((_, idx) => {
+                const checked = document.querySelector(`input[name="crit_${idx}"]:checked`);
+                if (checked) {
+                    answeredCount++;
+                    if (checked.value === 'Đạt') datCount++;
+                }
+            });
+            if (answeredCount > 0) {
+                const finalRadios = document.getElementsByName('finalResult');
+                if (datCount >= 7) {
+                    finalRadios[0].checked = true;
+                } else {
+                    finalRadios[1].checked = true;
+                }
+            }
+        }
+
+        // Chuyển Tab
+        function switchTab(tabId) {
+            currentTabIndex = tabs.indexOf(tabId);
+            
+            tabs.forEach(t => {
+                const section = document.getElementById(`tab-${t}`);
+                const btn = document.getElementById(`btn-${t}`);
+                if (t === tabId) {
+                    section.classList.remove('hidden');
+                    btn.classList.remove('tab-inactive');
+                    btn.classList.add('tab-active');
+                } else {
+                    section.classList.add('hidden');
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('tab-inactive');
+                }
+            });
+
+            document.getElementById('prevBtn').disabled = (currentTabIndex === 0);
+            document.getElementById('nextBtn').disabled = (currentTabIndex === tabs.length - 1);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function prevTab() {
+            if (currentTabIndex > 0) switchTab(tabs[currentTabIndex - 1]);
+        }
+
+        function nextTab() {
+            if (currentTabIndex < tabs.length - 1) switchTab(tabs[currentTabIndex + 1]);
+        }
+
+        // Cập nhật thanh tiến độ
+        function updateProgress() {
+            const textIds = [
+                'hd4_th1', 'hd4_th2', 'hd4_nv2', 'hd4_nv3',
+                'hd5_hien', 'hd5_emhien', 'hd5_me', 'hd5_nv2',
+                'hd6_report', 'hd7_1', 'hd7_2', 'hd7_3',
+                'hd8_1', 'hd8_2', 'hd8_3'
+            ];
+            let filled = 0;
+            const total = textIds.length + 2; // +1 cho lựa chọn HĐ6, +1 cho đánh giá
+
+            textIds.forEach(id => {
+                if (document.getElementById(id).value.trim().length > 0) filled++;
+            });
+
+            const hd6Radio = document.querySelector('input[name="hd6_choice"]:checked');
+            const hd6Other = document.getElementById('hd6_other').value.trim();
+            if (hd6Radio || hd6Other.length > 0) filled++;
+
+            const evalChecked = document.querySelectorAll('input[name^="crit_"]:checked').length;
+            if (evalChecked >= 5) filled++;
+
+            const percent = Math.round((filled / total) * 100);
+            document.getElementById('progressBar').style.width = `${percent}%`;
+            document.getElementById('progressText').innerText = `${percent}%`;
+        }
+
+        // Tạo nội dung tổng hợp phiếu bài tập
+        function generateSummaryText() {
+            const name = document.getElementById('studentName').value.trim() || "(Chưa nhập tên)";
+            const cls = document.getElementById('studentClass').value.trim() || "(Chưa nhập lớp)";
+            const hd6Choice = document.querySelector('input[name="hd6_choice"]:checked')?.value || "";
+            const hd6Other = document.getElementById('hd6_other').value.trim();
+            const selectedAct6 = [hd6Choice, hd6Other].filter(Boolean).join(" - ") || "(Chưa chọn)";
+            const finalRes = document.querySelector('input[name="finalResult"]:checked')?.value || "(Chưa đánh giá)";
+
+            let critDetails = evaluationCriteria.map((c, i) => {
+                const val = document.querySelector(`input[name="crit_${i}"]:checked`)?.value || "Chưa chọn";
+                return `  + Tiêu chí ${i + 1}: [${val}] - ${c}`;
+            }).join('\n');
+
+            return `PHIẾU THỰC HÀNH: TRÁCH NHIỆM VỚI GIA ĐÌNH
+Họ và tên: ${name} | Lớp: ${cls}
+==================================================
+
+HOẠT ĐỘNG 4: THỂ HIỆN SỰ CHĂM SÓC CHU ĐÁO ĐẾN CÁC THÀNH VIÊN TRONG GIA ĐÌNH
+1. Xử lí tình huống:
+- Tình huống 1 (Chuyện của An): ${document.getElementById('hd4_th1').value || "(Trống)"}
+- Tình huống 2 (Chuyện của Phương): ${document.getElementById('hd4_th2').value || "(Trống)"}
+2. Nội dung sắm vai: ${document.getElementById('hd4_nv2').value || "(Trống)"}
+3. Chia sẻ việc làm thực tế của em: ${document.getElementById('hd4_nv3').value || "(Trống)"}
+
+--------------------------------------------------
+HOẠT ĐỘNG 5: CHỦ ĐỘNG THAM GIA GIẢI QUYẾT VẤN ĐỀ NẢY SINH TRONG GIA ĐÌNH
+1. Hoàn thiện kịch bản gia đình Hiền:
+- Hiền: ${document.getElementById('hd5_hien').value || "(Trống)"}
+- Em Hiền: ${document.getElementById('hd5_emhien').value || "(Trống)"}
+- Mẹ: ${document.getElementById('hd5_me').value || "(Trống)"}
+2. Ý kiến chuẩn bị đóng góp: ${document.getElementById('hd5_nv2').value || "(Trống)"}
+
+--------------------------------------------------
+HOẠT ĐỘNG 6: TỔ CHỨC CUỘC SỐNG GIA ĐÌNH
+1. Hoạt động lựa chọn: ${selectedAct6}
+2. Báo cáo kết quả & cảm xúc: ${document.getElementById('hd6_report').value || "(Trống)"}
+
+--------------------------------------------------
+HOẠT ĐỘNG 7: PHÂN TÍCH CHI TIÊU VÀ LỐI SỐNG GIA ĐÌNH
+1. Thu nhập thực tế, lối sống & quyết định chi tiêu: ${document.getElementById('hd7_1').value || "(Trống)"}
+2. Ảnh hưởng đến chi phí sinh hoạt: ${document.getElementById('hd7_2').value || "(Trống)"}
+3. Đề xuất điều chỉnh chi phí hợp lí hơn: ${document.getElementById('hd7_3').value || "(Trống)"}
+
+--------------------------------------------------
+HOẠT ĐỘNG 8: THỂ HIỆN TRÁCH NHIỆM ĐỐI VỚI GIA ĐÌNH
+1. Ý tưởng đề xuất: ${document.getElementById('hd8_1').value || "(Trống)"}
+2. Kế hoạch trình bày với gia đình: ${document.getElementById('hd8_2').value || "(Trống)"}
+3. Kết quả thực hiện: ${document.getElementById('hd8_3').value || "(Trống)"}
+
+--------------------------------------------------
+ĐÁNH GIÁ CUỐI CHỦ ĐỀ
+${critDetails}
+=> MỨC ĐỘ ĐẠT ĐƯỢC CHUNG: ${finalRes.toUpperCase()}
+`;
+        }
+
+        function openSummaryModal() {
+            const text = generateSummaryText();
+            document.getElementById('summaryContent').innerHTML = `<pre class="whitespace-pre-wrap font-sans text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200 leading-relaxed">${text}</pre>`;
+            document.getElementById('summaryModal').classList.remove('hidden');
+        }
+
+        function closeSummaryModal() {
+            document.getElementById('summaryModal').classList.add('hidden');
+        }
+
+        function copyResult() {
+            const text = generateSummaryText();
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = text;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
+
+            const toast = document.getElementById('copyToast');
+            toast.classList.remove('opacity-0');
+            setTimeout(() => toast.classList.add('opacity-0'), 3000);
+        }
+
+        // Khởi chạy ban đầu
+        window.onload = function() {
+            renderCriteria();
+            switchTab('hd4');
+        };
+    </script>
+</body>
+</html>
