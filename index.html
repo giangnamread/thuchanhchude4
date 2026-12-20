@@ -64,20 +64,29 @@
                         class="bg-white text-slate-800 text-sm rounded-lg px-3 py-1.5 w-full sm:w-48 focus:outline-none focus:ring-2 focus:ring-amber-400 placeholder-slate-400 font-medium">
                     <input type="text" id="studentClass" placeholder="Lớp (VD: 12A1)" 
                         class="bg-white text-slate-800 text-sm rounded-lg px-3 py-1.5 w-full sm:w-28 focus:outline-none focus:ring-2 focus:ring-amber-400 placeholder-slate-400 font-medium">
+                    <button onclick="openTeacherModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs px-3 py-2 rounded-lg transition whitespace-nowrap flex items-center gap-1.5 shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                        </svg>
+                        Giáo viên chấm bài (<span id="submissionCountBadge">0</span>)
+                    </button>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Progress Bar -->
-    <div class="bg-white border-b border-slate-200">
-        <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between text-xs font-medium text-slate-600">
+    <!-- Cloud Sync Status Banner -->
+    <div class="bg-blue-950 text-blue-100 text-xs py-1.5 px-4 border-b border-blue-800">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-                <span>Tiến độ hoàn thành bài thực hành:</span>
-                <span id="progressText" class="font-bold text-blue-600">0%</span>
+                <span id="syncIndicator" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                <span id="syncStatusText">Đang kết nối hệ thống lưu trữ đám mây (Mã lớp: <strong>giangnam146</strong>)...</span>
             </div>
-            <div class="w-48 sm:w-64 bg-slate-200 rounded-full h-2 overflow-hidden">
-                <div id="progressBar" class="bg-blue-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+            <div class="flex items-center gap-3">
+                <span id="loadedStudentBanner" class="hidden bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/30 font-medium"></span>
+                <button onclick="openLoadWorkModal()" class="text-amber-300 hover:text-amber-200 underline font-semibold">
+                    Tải lại bài đã lưu từ đám mây
+                </button>
             </div>
         </div>
     </div>
@@ -181,6 +190,21 @@
                             class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
                     </div>
                 </div>
+
+                <!-- Lưu Hoạt động 4 lên đám mây -->
+                <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-blue-50/70 p-4 rounded-xl">
+                    <div class="text-xs text-slate-600">
+                        <span class="font-bold text-blue-800 block">Lưu & Đồng bộ Hoạt động 4</span>
+                        <span>Lưu bài làm phần này lên đám mây để giáo viên theo dõi ngay lập tức.</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="status-hd4" class="text-xs font-semibold text-emerald-600"></span>
+                        <button onclick="saveActivityToCloud('hd4', 'Hoạt động 4')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                            Lưu Hoạt động 4 lên đám mây
+                        </button>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -243,6 +267,21 @@
                     <textarea id="hd5_nv2" rows="3" oninput="updateProgress()" placeholder="Nhập các ý kiến chuẩn bị của em..." 
                         class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
                 </div>
+
+                <!-- Lưu Hoạt động 5 lên đám mây -->
+                <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-blue-50/70 p-4 rounded-xl">
+                    <div class="text-xs text-slate-600">
+                        <span class="font-bold text-blue-800 block">Lưu & Đồng bộ Hoạt động 5</span>
+                        <span>Lưu bài làm phần này lên đám mây để giáo viên theo dõi ngay lập tức.</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="status-hd5" class="text-xs font-semibold text-emerald-600"></span>
+                        <button onclick="saveActivityToCloud('hd5', 'Hoạt động 5')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                            Lưu Hoạt động 5 lên đám mây
+                        </button>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -292,6 +331,21 @@
                     <textarea id="hd6_report" rows="5" oninput="updateProgress()" placeholder="Viết báo cáo kết quả và cảm xúc của em cùng gia đình sau khi thực hiện hoạt động..." 
                         class="w-full rounded-xl border border-slate-300 p-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
                 </div>
+
+                <!-- Lưu Hoạt động 6 lên đám mây -->
+                <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-blue-50/70 p-4 rounded-xl">
+                    <div class="text-xs text-slate-600">
+                        <span class="font-bold text-blue-800 block">Lưu & Đồng bộ Hoạt động 6</span>
+                        <span>Lưu bài làm phần này lên đám mây để giáo viên theo dõi ngay lập tức.</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="status-hd6" class="text-xs font-semibold text-emerald-600"></span>
+                        <button onclick="saveActivityToCloud('hd6', 'Hoạt động 6')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                            Lưu Hoạt động 6 lên đám mây
+                        </button>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -326,6 +380,21 @@
                         </label>
                         <textarea id="hd7_3" rows="4" oninput="updateProgress()" placeholder="Đề xuất các giải pháp điều chỉnh chi tiêu cho bản thân và gia đình (VD: hạn chế ăn ngoài, lập danh sách trước khi đi siêu thị...)" 
                             class="w-full rounded-lg border border-slate-300 bg-white p-3 text-sm mt-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                </div>
+
+                <!-- Lưu Hoạt động 7 lên đám mây -->
+                <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-blue-50/70 p-4 rounded-xl">
+                    <div class="text-xs text-slate-600">
+                        <span class="font-bold text-blue-800 block">Lưu & Đồng bộ Hoạt động 7</span>
+                        <span>Lưu bài làm phần này lên đám mây để giáo viên theo dõi ngay lập tức.</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="status-hd7" class="text-xs font-semibold text-emerald-600"></span>
+                        <button onclick="saveActivityToCloud('hd7', 'Hoạt động 7')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                            Lưu Hoạt động 7 lên đám mây
+                        </button>
                     </div>
                 </div>
             </div>
@@ -370,6 +439,21 @@
                             class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
                     </div>
                 </div>
+
+                <!-- Lưu Hoạt động 8 lên đám mây -->
+                <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-blue-50/70 p-4 rounded-xl">
+                    <div class="text-xs text-slate-600">
+                        <span class="font-bold text-blue-800 block">Lưu & Đồng bộ Hoạt động 8</span>
+                        <span>Lưu bài làm phần này lên đám mây để giáo viên theo dõi ngay lập tức.</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="status-hd8" class="text-xs font-semibold text-emerald-600"></span>
+                        <button onclick="saveActivityToCloud('hd8', 'Hoạt động 8')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                            Lưu Hoạt động 8 lên đám mây
+                        </button>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -402,15 +486,14 @@
                         </label>
                         <label class="cursor-pointer">
                             <input type="radio" name="finalResult" value="Chưa đạt" class="peer sr-only">
-                            <span class="px-5 py-2.5 rounded-xl border-2 border-slate-200 font-bold text-sm text-slate-600 peer-checked:border-rose-600 peer-checked:bg-rose-50 peer-checked:text-rose-700 inline-block transition">
-                                ✕ CHƯA ĐẠT
-                            </span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Nút xuất bài làm -->
+                <!-- Nút xuất bài làm & Nộp toàn bộ lên đám mây -->
                 <div class="mt-8 flex flex-wrap justify-center gap-4">
+                    <button onclick="saveActivityToCloud('eval', 'Toàn bộ bài thực hành & Đánh giá')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-600/25 transition flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                        </svg>
+                        Nộp toàn bộ bài lên Đám Mây cho Giáo Viên
+                    </button>
                     <button onclick="openSummaryModal()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-blue-600/25 transition flex items-center gap-2">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
@@ -418,6 +501,7 @@
                         Xem & Xuất Phiếu Thực Hành
                     </button>
                 </div>
+                <p id="status-eval" class="text-center text-sm font-bold text-emerald-700 mt-3"></p>
             </div>
         </section>
 
@@ -466,6 +550,515 @@
             </div>
         </div>
     </div>
+
+    <!-- Modal Tải Lại Bài Làm Học Sinh Từ Đám Mây -->
+    <div id="loadWorkModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-indigo-700 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="font-bold text-lg">Danh Sách Bài Đã Lưu Trên Đám Mây</h3>
+                    <p class="text-xs text-indigo-200">Chọn tên của em để tiếp tục làm bài hoặc xem điểm giáo viên chấm</p>
+                </div>
+                <button onclick="closeLoadWorkModal()" class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
+            </div>
+            <div class="p-4 border-b border-slate-200 bg-slate-50">
+                <input type="text" id="searchStudentInput" oninput="renderStudentPickList()" placeholder="Tìm theo họ tên hoặc lớp..." 
+                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <div class="p-4 overflow-y-auto flex-grow space-y-2" id="studentPickList">
+                <p class="text-center text-slate-500 text-sm py-6">Đang tải dữ liệu từ đám mây...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Bảng Theo Dõi & Chấm Điểm Dành Cho Giáo Viên -->
+    <div id="teacherModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-5">
+        <div class="bg-white rounded-2xl max-w-6xl w-full h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span class="bg-amber-400 text-slate-900 font-extrabold px-2.5 py-1 rounded-lg text-xs">GIÁO VIÊN</span>
+                    <div>
+                        <h3 class="font-bold text-lg leading-tight">Theo Dõi & Chấm Điểm Thực Hành Trực Tuyến</h3>
+                        <p class="text-xs text-slate-400">Dữ liệu đồng bộ thời gian thực • Kho lưu trữ: giangnam146</p>
+                    </div>
+                </div>
+                <button onclick="closeTeacherModal()" class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
+            </div>
+
+            <div class="flex-grow flex flex-col md:flex-row overflow-hidden">
+                <!-- Cột trái: Danh sách học sinh nộp bài -->
+                <div class="w-full md:w-1/3 border-b md:border-b-0 md:border-r border-slate-200 flex flex-col bg-slate-50 h-1/3 md:h-full">
+                    <div class="p-3 border-b border-slate-200 bg-white">
+                        <input type="text" id="teacherSearchInput" oninput="renderTeacherList()" placeholder="Lọc theo tên học sinh / lớp..." 
+                            class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="overflow-y-auto flex-grow p-3 space-y-2" id="teacherStudentList">
+                        <p class="text-center text-slate-400 text-sm py-8">Chưa có học sinh nào nộp bài.</p>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Chi tiết bài làm & Ô chấm điểm -->
+                <div class="w-full md:w-2/3 flex flex-col h-2/3 md:h-full bg-white">
+                    <div id="teacherDetailView" class="p-6 overflow-y-auto flex-grow">
+                        <div class="h-full flex flex-col items-center justify-center text-slate-400 text-center">
+                            <svg class="w-12 h-12 mb-3 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            <p class="font-medium text-sm">Chọn một học sinh ở danh sách bên trái để xem bài làm chi tiết và chấm điểm.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="globalToast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-sm font-medium flex items-center gap-2.5 transition-all">
+        <span id="globalToastIcon" class="text-emerald-400 font-bold">✓</span>
+        <span id="globalToastMsg">Thông báo</span>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Cấu hình kết nối đám mây
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'giangnam146';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' 
+            ? JSON.parse(__firebase_config) 
+            : { projectId: "giangnam146-8081e" };
+
+        let app, auth, db, currentUser = null;
+        let allSubmissions = [];
+        let selectedTeacherDocId = null;
+        let activeDocId = null;
+
+        try {
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+        } catch (err) {
+            console.error("Lỗi khởi tạo kết nối:", err);
+        }
+
+        // Hiển thị thông báo nhanh (thay thế alert)
+        window.showToast = function(msg, isError = false) {
+            const toast = document.getElementById('globalToast');
+            const icon = document.getElementById('globalToastIcon');
+            const text = document.getElementById('globalToastMsg');
+            icon.textContent = isError ? '!' : '✓';
+            icon.className = isError ? 'text-rose-400 font-bold' : 'text-emerald-400 font-bold';
+            text.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3500);
+        };
+
+        // Xác thực trước khi truy vấn dữ liệu (RULE 3)
+        async function initCloudSync() {
+            if (!auth || !db) return;
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                document.getElementById('syncIndicator').className = 'w-2 h-2 rounded-full bg-emerald-400';
+                document.getElementById('syncStatusText').innerHTML = `Đã kết nối đám mây • Đồng bộ trực tuyến (Mã phòng: <strong>giangnam146</strong>)`;
+
+                // Lắng nghe dữ liệu thời gian thực theo đường dẫn chuẩn RULE 1
+                const submissionsCol = collection(db, 'artifacts', appId, 'public', 'data', 'giangnam146_submissions');
+                onSnapshot(submissionsCol, (snapshot) => {
+                    allSubmissions = [];
+                    snapshot.forEach(docSnap => {
+                        allSubmissions.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+                    // Sắp xếp mới nhất lên đầu trong bộ nhớ (RULE 2)
+                    allSubmissions.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+                    document.getElementById('submissionCountBadge').textContent = allSubmissions.length;
+                    renderTeacherList();
+                    renderStudentPickList();
+                    if (selectedTeacherDocId) {
+                        renderTeacherDetail(selectedTeacherDocId);
+                    }
+                }, (error) => {
+                    console.error("Lỗi đồng bộ dữ liệu:", error);
+                    document.getElementById('syncIndicator').className = 'w-2 h-2 rounded-full bg-rose-500';
+                    document.getElementById('syncStatusText').textContent = 'Mất kết nối đồng bộ đám mây.';
+                });
+            } catch (err) {
+                console.error("Lỗi xác thực:", err);
+                document.getElementById('syncIndicator').className = 'w-2 h-2 rounded-full bg-rose-500';
+                document.getElementById('syncStatusText').textContent = 'Không thể kết nối máy chủ đám mây.';
+            }
+        }
+
+        // Thu thập toàn bộ dữ liệu hiện tại trên form
+        function collectFormData() {
+            const criteriaResults = evaluationCriteria.map((_, idx) => {
+                return document.querySelector(`input[name="crit_${idx}"]:checked`)?.value || "";
+            });
+
+            return {
+                studentName: document.getElementById('studentName').value.trim(),
+                studentClass: document.getElementById('studentClass').value.trim(),
+                hd4_th1: document.getElementById('hd4_th1').value,
+                hd4_th2: document.getElementById('hd4_th2').value,
+                hd4_nv2: document.getElementById('hd4_nv2').value,
+                hd4_nv3: document.getElementById('hd4_nv3').value,
+                hd5_hien: document.getElementById('hd5_hien').value,
+                hd5_emhien: document.getElementById('hd5_emhien').value,
+                hd5_me: document.getElementById('hd5_me').value,
+                hd5_nv2: document.getElementById('hd5_nv2').value,
+                hd6_choice: document.querySelector('input[name="hd6_choice"]:checked')?.value || "",
+                hd6_other: document.getElementById('hd6_other').value,
+                hd6_report: document.getElementById('hd6_report').value,
+                hd7_1: document.getElementById('hd7_1').value,
+                hd7_2: document.getElementById('hd7_2').value,
+                hd7_3: document.getElementById('hd7_3').value,
+                hd8_1: document.getElementById('hd8_1').value,
+                hd8_2: document.getElementById('hd8_2').value,
+                hd8_3: document.getElementById('hd8_3').value,
+                criteriaResults: criteriaResults,
+                finalResult: document.querySelector('input[name="finalResult"]:checked')?.value || "",
+                progressPercent: document.getElementById('progressText').innerText
+            };
+        }
+
+        // Tạo mã định danh duy nhất cho học sinh dựa trên Tên + Lớp
+        function makeStudentDocId(name, cls) {
+            const raw = `${cls}_${name}`.toLowerCase()
+                .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]/g, "_");
+            return raw || `hs_${Date.now()}`;
+        }
+
+        // Lưu bài từ từng tab lên đám mây
+        window.saveActivityToCloud = async function(tabKey, activityLabel) {
+            if (!currentUser || !db) {
+                showToast("Đang kết nối đám mây, vui lòng thử lại sau giây lát!", true);
+                return;
+            }
+            const name = document.getElementById('studentName').value.trim();
+            const cls = document.getElementById('studentClass').value.trim();
+
+            if (!name || !cls) {
+                showToast("Em hãy nhập đầy đủ Họ tên và Lớp ở thanh phía trên trước khi lưu bài!", true);
+                document.getElementById('studentName').focus();
+                return;
+            }
+
+            const docId = activeDocId || makeStudentDocId(name, cls);
+            activeDocId = docId;
+
+            const existing = allSubmissions.find(s => s.id === docId);
+            const savedTabs = existing?.savedTabs || {};
+            savedTabs[tabKey] = true;
+
+            const formData = collectFormData();
+            const payload = {
+                ...formData,
+                class_code: 'giangnam146',
+                savedTabs: savedTabs,
+                lastSavedActivity: activityLabel,
+                updatedAt: Date.now(),
+                updatedAtStr: new Date().toLocaleString('vi-VN'),
+                // Giữ nguyên điểm và nhận xét của giáo viên nếu đã chấm trước đó
+                teacherScore: existing?.teacherScore ?? "",
+                teacherComment: existing?.teacherComment ?? "",
+                gradedAt: existing?.gradedAt ?? ""
+            };
+
+            const statusEl = document.getElementById(`status-${tabKey}`);
+            if (statusEl) statusEl.textContent = "Đang lưu...";
+
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'giangnam146_submissions', docId);
+                await setDoc(docRef, payload, { merge: true });
+                if (statusEl) statusEl.textContent = `✓ Đã lưu lúc ${new Date().toLocaleTimeString('vi-VN')}`;
+                showToast(`Đã lưu ${activityLabel} của ${name} (${cls}) lên đám mây!`);
+            } catch (err) {
+                console.error("Lỗi lưu bài:", err);
+                if (statusEl) statusEl.textContent = "Lỗi khi lưu!";
+                showToast("Không thể lưu bài lên đám mây. Vui lòng kiểm tra kết nối!", true);
+            }
+        };
+
+        // Nạp lại bài làm từ đám mây vào form để học sinh trả lời tiếp
+        window.loadStudentWorkIntoForm = function(docId) {
+            const data = allSubmissions.find(s => s.id === docId);
+            if (!data) return;
+
+            activeDocId = data.id;
+            document.getElementById('studentName').value = data.studentName || "";
+            document.getElementById('studentClass').value = data.studentClass || "";
+
+            const textFields = [
+                'hd4_th1', 'hd4_th2', 'hd4_nv2', 'hd4_nv3',
+                'hd5_hien', 'hd5_emhien', 'hd5_me', 'hd5_nv2',
+                'hd6_other', 'hd6_report',
+                'hd7_1', 'hd7_2', 'hd7_3',
+                'hd8_1', 'hd8_2', 'hd8_3'
+            ];
+            textFields.forEach(id => {
+                if (document.getElementById(id)) {
+                    document.getElementById(id).value = data[id] || "";
+                }
+            });
+
+            // Khôi phục radio HĐ6
+            document.getElementsByName('hd6_choice').forEach(r => {
+                r.checked = (r.value === data.hd6_choice);
+            });
+
+            // Khôi phục đánh giá tiêu chí
+            if (Array.isArray(data.criteriaResults)) {
+                data.criteriaResults.forEach((val, idx) => {
+                    document.getElementsByName(`crit_${idx}`).forEach(r => {
+                        r.checked = (r.value === val);
+                    });
+                });
+            }
+
+            // Khôi phục kết quả chung
+            document.getElementsByName('finalResult').forEach(r => {
+                r.checked = (r.value === data.finalResult);
+            });
+
+            updateProgress();
+            closeLoadWorkModal();
+            closeTeacherModal();
+
+            const banner = document.getElementById('loadedStudentBanner');
+            banner.classList.remove('hidden');
+            banner.textContent = `Đang làm bài: ${data.studentName} (${data.studentClass})${data.teacherScore ? ` • Điểm GV: ${data.teacherScore}` : ''}`;
+
+            showToast(`Đã tải bài của ${data.studentName} (${data.studentClass}) để tiếp tục thực hành!`);
+        };
+
+        // Modal tải lại bài
+        window.openLoadWorkModal = function() {
+            renderStudentPickList();
+            document.getElementById('loadWorkModal').classList.remove('hidden');
+        };
+        window.closeLoadWorkModal = function() {
+            document.getElementById('loadWorkModal').classList.add('hidden');
+        };
+
+        window.renderStudentPickList = function() {
+            const container = document.getElementById('studentPickList');
+            if (!container) return;
+            const keyword = (document.getElementById('searchStudentInput')?.value || "").toLowerCase();
+            const filtered = allSubmissions.filter(s => 
+                (s.studentName || "").toLowerCase().includes(keyword) || 
+                (s.studentClass || "").toLowerCase().includes(keyword)
+            );
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p class="text-center text-slate-500 text-sm py-8">Chưa tìm thấy bài lưu nào trên đám mây.</p>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(s => `
+                <div class="p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition flex items-center justify-between gap-3">
+                    <div>
+                        <div class="font-bold text-slate-800 text-sm">${s.studentName} <span class="text-xs font-semibold bg-slate-200 text-slate-700 px-2 py-0.5 rounded ml-1">${s.studentClass}</span></div>
+                        <div class="text-xs text-slate-500 mt-1">
+                            Cập nhật: ${s.updatedAtStr || ''} • Tiến độ: <strong>${s.progressPercent || '0%'}</strong>
+                            ${s.teacherScore ? `<span class="ml-2 text-emerald-700 font-bold">• Điểm GV: ${s.teacherScore}</span>` : ''}
+                        </div>
+                    </div>
+                    <button onclick="loadStudentWorkIntoForm('${s.id}')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg shrink-0 transition">
+                        Mở bài làm
+                    </button>
+                </div>
+            `).join('');
+        };
+
+        // Modal Giáo viên chấm điểm
+        window.openTeacherModal = function() {
+            renderTeacherList();
+            document.getElementById('teacherModal').classList.remove('hidden');
+        };
+        window.closeTeacherModal = function() {
+            document.getElementById('teacherModal').classList.add('hidden');
+        };
+
+        window.renderTeacherList = function() {
+            const container = document.getElementById('teacherStudentList');
+            if (!container) return;
+            const keyword = (document.getElementById('teacherSearchInput')?.value || "").toLowerCase();
+            const filtered = allSubmissions.filter(s => 
+                (s.studentName || "").toLowerCase().includes(keyword) || 
+                (s.studentClass || "").toLowerCase().includes(keyword)
+            );
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p class="text-center text-slate-400 text-sm py-8">Chưa có bài nộp nào.</p>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(s => {
+                const isSelected = s.id === selectedTeacherDocId;
+                const hasScore = s.teacherScore !== undefined && s.teacherScore !== "";
+                return `
+                    <div onclick="selectStudentForGrading('${s.id}')" 
+                        class="p-3 rounded-xl border cursor-pointer transition ${isSelected ? 'bg-blue-600 text-white border-blue-600 shadow-md' : 'bg-white hover:bg-blue-50 border-slate-200 text-slate-800'}">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-sm truncate">${s.studentName}</span>
+                            <span class="text-xs font-bold px-2 py-0.5 rounded ${isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700'}">${s.studentClass}</span>
+                        </div>
+                        <div class="flex items-center justify-between mt-1.5 text-xs ${isSelected ? 'text-blue-100' : 'text-slate-500'}">
+                            <span>${s.lastSavedActivity || 'Đã nộp'} (${s.progressPercent || '0%'})</span>
+                            ${hasScore 
+                                ? `<span class="font-extrabold px-2 py-0.5 rounded ${isSelected ? 'bg-amber-400 text-slate-900' : 'bg-emerald-100 text-emerald-800'}">Điểm: ${s.teacherScore}</span>`
+                                : `<span class="italic ${isSelected ? 'text-blue-200' : 'text-amber-600'}">Chưa chấm</span>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        window.selectStudentForGrading = function(docId) {
+            selectedTeacherDocId = docId;
+            renderTeacherList();
+            renderTeacherDetail(docId);
+        };
+
+        function renderTeacherDetail(docId) {
+            const container = document.getElementById('teacherDetailView');
+            const s = allSubmissions.find(item => item.id === docId);
+            if (!s || !container) return;
+
+            const act6Text = [s.hd6_choice, s.hd6_other].filter(Boolean).join(" - ") || "(Chưa chọn)";
+            const tabsBadges = [
+                { key: 'hd4', label: 'HĐ 4' },
+                { key: 'hd5', label: 'HĐ 5' },
+                { key: 'hd6', label: 'HĐ 6' },
+                { key: 'hd7', label: 'HĐ 7' },
+                { key: 'hd8', label: 'HĐ 8' },
+                { key: 'eval', label: 'Đánh giá' }
+            ].map(t => {
+                const done = s.savedTabs && s.savedTabs[t.key];
+                return `<span class="text-xs font-bold px-2.5 py-1 rounded-lg ${done ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-slate-100 text-slate-400'}">${done ? '✓' : '○'} ${t.label}</span>`;
+            }).join('');
+
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <!-- Header học sinh & Nút lấy bài cho HS làm tiếp -->
+                    <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-200">
+                        <div>
+                            <h4 class="text-xl font-extrabold text-slate-900">${s.studentName} <span class="text-sm font-bold text-blue-600 ml-1">(${s.studentClass})</span></h4>
+                            <p class="text-xs text-slate-500 mt-1">Lưu lần cuối: ${s.updatedAtStr || 'Không rõ'} • Tiến độ: <strong>${s.progressPercent || '0%'}</strong></p>
+                            <div class="flex flex-wrap gap-1.5 mt-2.5">${tabsBadges}</div>
+                        </div>
+                        <button onclick="loadStudentWorkIntoForm('${s.id}')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                            Lấy bài ra để HS trả lời tiếp
+                        </button>
+                    </div>
+
+                    <!-- Khung chấm điểm của giáo viên (Lưu đám mây) -->
+                    <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 shadow-sm">
+                        <h5 class="font-extrabold text-amber-900 text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <span>★ Ô Chấm Điểm & Nhận Xét Của Giáo Viên (Lưu Đám Mây)</span>
+                        </h5>
+                        <div class="grid sm:grid-cols-4 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Điểm số / Xếp loại:</label>
+                                <input type="text" id="gradeScoreInput" value="${s.teacherScore || ''}" placeholder="VD: 9.5 hoặc Đạt" 
+                                    class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-sm font-bold text-blue-700 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            </div>
+                            <div class="sm:col-span-3">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Lời phê / Nhận xét của giáo viên:</label>
+                                <input type="text" id="gradeCommentInput" value="${s.teacherComment || ''}" placeholder="Nhập nhận xét cho bài làm của học sinh..." 
+                                    class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            </div>
+                        </div>
+                        <div class="mt-3 flex items-center justify-between">
+                            <span class="text-xs text-slate-500">${s.gradedAt ? `Đã chấm lúc: ${s.gradedAt}` : 'Chưa lưu điểm trên đám mây'}</span>
+                            <button onclick="saveGradeToCloud('${s.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow transition">
+                                Lưu Điểm Lên Đám Mây
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Chi tiết câu trả lời các hoạt động -->
+                    <div class="space-y-4 text-sm">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <h6 class="font-bold text-blue-700 mb-2">HOẠT ĐỘNG 4: Chăm sóc chu đáo</h6>
+                            <p class="mb-1"><strong>• Tình huống 1 (An):</strong> ${s.hd4_th1 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                            <p class="mb-1"><strong>• Tình huống 2 (Phương):</strong> ${s.hd4_th2 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                            <p class="mb-1"><strong>• Nội dung sắm vai:</strong> ${s.hd4_nv2 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                            <p><strong>• Chia sẻ việc làm thực tế:</strong> ${s.hd4_nv3 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                        </div>
+
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <h6 class="font-bold text-blue-700 mb-2">HOẠT ĐỘNG 5: Giải quyết vấn đề gia đình Hiền</h6>
+                            <p class="mb-1"><strong>• Lời thoại Hiền:</strong> ${s.hd5_hien || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                            <p class="mb-1"><strong>• Lời thoại Em Hiền:</strong> ${s.hd5_emhien || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                            <p class="mb-1"><strong>• Lời thoại Mẹ:</strong> ${s.hd5_me || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                            <p><strong>• Ý kiến chuẩn bị:</strong> ${s.hd5_nv2 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                        </div>
+
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <h6 class="font-bold text-blue-700 mb-2">HOẠT ĐỘNG 6: Tổ chức cuộc sống gia đình</h6>
+                            <p class="mb-1"><strong>• Hoạt động lựa chọn:</strong> ${act6Text}</p>
+                            <p><strong>• Báo cáo kết quả:</strong> ${s.hd6_report || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                        </div>
+
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <h6 class="font-bold text-blue-700 mb-2">HOẠT ĐỘNG 7: Phân tích chi tiêu & Lối sống</h6>
+                            <p class="mb-1"><strong>• Thu nhập & Chi tiêu:</strong> ${s.hd7_1 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                            <p class="mb-1"><strong>• Ảnh hưởng chi phí:</strong> ${s.hd7_2 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                            <p><strong>• Đề xuất điều chỉnh:</strong> ${s.hd7_3 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                        </div>
+
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <h6 class="font-bold text-blue-700 mb-2">HOẠT ĐỘNG 8: Trách nhiệm người con</h6>
+                            <p class="mb-1"><strong>• Ý tưởng đề xuất:</strong> ${s.hd8_1 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                            <p class="mb-1"><strong>• Kế hoạch trình bày:</strong> ${s.hd8_2 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                            <p><strong>• Kết quả thực hiện:</strong> ${s.hd8_3 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                        </div>
+
+                        <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200">
+                            <h6 class="font-bold text-emerald-800 mb-1">ĐÁNH GIÁ CUỐI CHỦ ĐỀ (Học sinh tự đánh giá):</h6>
+                            <p class="font-bold text-emerald-900">Mức độ đạt được: ${s.finalResult || 'Chưa chọn'}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Lưu điểm chấm của giáo viên lên đám mây
+        window.saveGradeToCloud = async function(docId) {
+            if (!currentUser || !db) return;
+            const score = document.getElementById('gradeScoreInput').value.trim();
+            const comment = document.getElementById('gradeCommentInput').value.trim();
+
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'giangnam146_submissions', docId);
+                await setDoc(docRef, {
+                    teacherScore: score,
+                    teacherComment: comment,
+                    gradedAt: new Date().toLocaleString('vi-VN')
+                }, { merge: true });
+                showToast("Đã lưu điểm và nhận xét lên đám mây!");
+            } catch (err) {
+                console.error("Lỗi lưu điểm:", err);
+                showToast("Không thể lưu điểm. Vui lòng thử lại!", true);
+            }
+        };
+
+        // Kích hoạt kết nối đám mây khi trang tải xong
+        window.addEventListener('load', initCloudSync);
+    </script>
 
     <script>
         const tabs = ['hd4', 'hd5', 'hd6', 'hd7', 'hd8', 'eval'];
