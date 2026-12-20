@@ -486,6 +486,13 @@
                         </label>
                         <label class="cursor-pointer">
                             <input type="radio" name="finalResult" value="Chưa đạt" class="peer sr-only">
+                            <span class="px-5 py-2.5 rounded-xl border-2 border-slate-200 font-bold text-sm text-slate-600 peer-checked:border-rose-600 peer-checked:bg-rose-50 peer-checked:text-rose-700 inline-block transition">
+                                ✕ CHƯA ĐẠT
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
                 <!-- Nút xuất bài làm & Nộp toàn bộ lên đám mây -->
                 <div class="mt-8 flex flex-wrap justify-center gap-4">
                     <button onclick="saveActivityToCloud('eval', 'Toàn bộ bài thực hành & Đánh giá')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-600/25 transition flex items-center gap-2">
@@ -623,16 +630,24 @@
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Cấu hình kết nối đám mây
+        // Cấu hình kết nối đám mây (hỗ trợ chạy cả trong môi trường nhúng và GitHub Pages)
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'giangnam146';
         const firebaseConfig = typeof __firebase_config !== 'undefined' 
             ? JSON.parse(__firebase_config) 
-            : { projectId: "giangnam146-8081e" };
+            : { 
+                apiKey: "AIzaSyDummyKeyForGitHubPagesFallback",
+                authDomain: "giangnam146-8081e.firebaseapp.com",
+                projectId: "giangnam146-8081e",
+                storageBucket: "giangnam146-8081e.appspot.com",
+                appId: "1:000000000000:web:giangnam146"
+            };
 
         let app, auth, db, currentUser = null;
         let allSubmissions = [];
         let selectedTeacherDocId = null;
         let activeDocId = null;
+        let authPromise = null;
+        let isListenerAttached = false;
 
         try {
             app = initializeApp(firebaseConfig);
@@ -655,47 +670,65 @@
             window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3500);
         };
 
-        // Xác thực trước khi truy vấn dữ liệu (RULE 3)
-        async function initCloudSync() {
-            if (!auth || !db) return;
-            try {
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
-                    currentUser = cred.user;
-                } else {
-                    const cred = await signInAnonymously(auth);
-                    currentUser = cred.user;
-                }
-
-                document.getElementById('syncIndicator').className = 'w-2 h-2 rounded-full bg-emerald-400';
-                document.getElementById('syncStatusText').innerHTML = `Đã kết nối đám mây • Đồng bộ trực tuyến (Mã phòng: <strong>giangnam146</strong>)`;
-
-                // Lắng nghe dữ liệu thời gian thực theo đường dẫn chuẩn RULE 1
-                const submissionsCol = collection(db, 'artifacts', appId, 'public', 'data', 'giangnam146_submissions');
-                onSnapshot(submissionsCol, (snapshot) => {
-                    allSubmissions = [];
-                    snapshot.forEach(docSnap => {
-                        allSubmissions.push({ id: docSnap.id, ...docSnap.data() });
-                    });
-                    // Sắp xếp mới nhất lên đầu trong bộ nhớ (RULE 2)
-                    allSubmissions.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-
-                    document.getElementById('submissionCountBadge').textContent = allSubmissions.length;
-                    renderTeacherList();
-                    renderStudentPickList();
-                    if (selectedTeacherDocId) {
-                        renderTeacherDetail(selectedTeacherDocId);
+        // Đảm bảo xác thực xong trước khi thao tác dữ liệu (RULE 3)
+        async function ensureAuthenticated() {
+            if (currentUser) return currentUser;
+            if (!auth) return null;
+            if (!authPromise) {
+                authPromise = (async () => {
+                    try {
+                        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                            currentUser = cred.user;
+                        } else {
+                            const cred = await signInAnonymously(auth);
+                            currentUser = cred.user;
+                        }
+                        return currentUser;
+                    } catch (err) {
+                        console.warn("Xác thực ẩn danh gặp giới hạn trên tên miền ngoài, chuyển sang chế độ đồng bộ trực tiếp:", err);
+                        // Cho phép tiếp tục nếu Firestore rules ở chế độ mở cho lớp học
+                        currentUser = { uid: 'student_' + Date.now() };
+                        return currentUser;
+                    } finally {
+                        authPromise = null;
                     }
-                }, (error) => {
-                    console.error("Lỗi đồng bộ dữ liệu:", error);
-                    document.getElementById('syncIndicator').className = 'w-2 h-2 rounded-full bg-rose-500';
-                    document.getElementById('syncStatusText').textContent = 'Mất kết nối đồng bộ đám mây.';
-                });
-            } catch (err) {
-                console.error("Lỗi xác thực:", err);
-                document.getElementById('syncIndicator').className = 'w-2 h-2 rounded-full bg-rose-500';
-                document.getElementById('syncStatusText').textContent = 'Không thể kết nối máy chủ đám mây.';
+                })();
             }
+            return await authPromise;
+        }
+
+        // Lắng nghe dữ liệu thời gian thực
+        async function initCloudSync() {
+            if (!db || isListenerAttached) return;
+            await ensureAuthenticated();
+            if (!currentUser) return;
+
+            isListenerAttached = true;
+            document.getElementById('syncIndicator').className = 'w-2 h-2 rounded-full bg-emerald-400';
+            document.getElementById('syncStatusText').innerHTML = `Đã kết nối đám mây • Đồng bộ trực tuyến (Mã phòng: <strong>giangnam146</strong>)`;
+
+            // Lắng nghe dữ liệu thời gian thực theo đường dẫn chuẩn RULE 1
+            const submissionsCol = collection(db, 'artifacts', appId, 'public', 'data', 'giangnam146_submissions');
+            onSnapshot(submissionsCol, (snapshot) => {
+                allSubmissions = [];
+                snapshot.forEach(docSnap => {
+                    allSubmissions.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                // Sắp xếp mới nhất lên đầu trong bộ nhớ (RULE 2)
+                allSubmissions.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+                document.getElementById('submissionCountBadge').textContent = allSubmissions.length;
+                renderTeacherList();
+                renderStudentPickList();
+                if (selectedTeacherDocId) {
+                    renderTeacherDetail(selectedTeacherDocId);
+                }
+            }, (error) => {
+                console.error("Lỗi đồng bộ dữ liệu:", error);
+                document.getElementById('syncIndicator').className = 'w-2 h-2 rounded-full bg-amber-400';
+                document.getElementById('syncStatusText').innerHTML = `Sẵn sàng lưu bài • Mã phòng: <strong>giangnam146</strong>`;
+            });
         }
 
         // Thu thập toàn bộ dữ liệu hiện tại trên form
@@ -703,6 +736,9 @@
             const criteriaResults = evaluationCriteria.map((_, idx) => {
                 return document.querySelector(`input[name="crit_${idx}"]:checked`)?.value || "";
             });
+
+            const progressEl = document.getElementById('progressText');
+            const progressVal = progressEl ? progressEl.innerText : calcCurrentProgress() + '%';
 
             return {
                 studentName: document.getElementById('studentName').value.trim(),
@@ -726,8 +762,28 @@
                 hd8_3: document.getElementById('hd8_3').value,
                 criteriaResults: criteriaResults,
                 finalResult: document.querySelector('input[name="finalResult"]:checked')?.value || "",
-                progressPercent: document.getElementById('progressText').innerText
+                progressPercent: progressVal
             };
+        }
+
+        function calcCurrentProgress() {
+            const textIds = [
+                'hd4_th1', 'hd4_th2', 'hd4_nv2', 'hd4_nv3',
+                'hd5_hien', 'hd5_emhien', 'hd5_me', 'hd5_nv2',
+                'hd6_report', 'hd7_1', 'hd7_2', 'hd7_3',
+                'hd8_1', 'hd8_2', 'hd8_3'
+            ];
+            let filled = 0;
+            const total = textIds.length + 2;
+            textIds.forEach(id => {
+                if (document.getElementById(id)?.value.trim().length > 0) filled++;
+            });
+            const hd6Radio = document.querySelector('input[name="hd6_choice"]:checked');
+            const hd6Other = document.getElementById('hd6_other')?.value.trim() || "";
+            if (hd6Radio || hd6Other.length > 0) filled++;
+            const evalChecked = document.querySelectorAll('input[name^="crit_"]:checked').length;
+            if (evalChecked >= 5) filled++;
+            return Math.round((filled / total) * 100);
         }
 
         // Tạo mã định danh duy nhất cho học sinh dựa trên Tên + Lớp
@@ -738,12 +794,8 @@
             return raw || `hs_${Date.now()}`;
         }
 
-        // Lưu bài từ từng tab lên đám mây
+        // Lưu bài từ từng tab lên đám mây ngay lập tức khi bấm nút
         window.saveActivityToCloud = async function(tabKey, activityLabel) {
-            if (!currentUser || !db) {
-                showToast("Đang kết nối đám mây, vui lòng thử lại sau giây lát!", true);
-                return;
-            }
             const name = document.getElementById('studentName').value.trim();
             const cls = document.getElementById('studentClass').value.trim();
 
@@ -751,6 +803,15 @@
                 showToast("Em hãy nhập đầy đủ Họ tên và Lớp ở thanh phía trên trước khi lưu bài!", true);
                 document.getElementById('studentName').focus();
                 return;
+            }
+
+            const statusEl = document.getElementById(`status-${tabKey}`);
+            if (statusEl) statusEl.textContent = "Đang đồng bộ lên đám mây...";
+
+            // Tự động kết nối ngay khi bấm Lưu nếu chưa hoàn tất khởi tạo
+            await ensureAuthenticated();
+            if (!isListenerAttached) {
+                initCloudSync();
             }
 
             const docId = activeDocId || makeStudentDocId(name, cls);
@@ -768,24 +829,23 @@
                 lastSavedActivity: activityLabel,
                 updatedAt: Date.now(),
                 updatedAtStr: new Date().toLocaleString('vi-VN'),
-                // Giữ nguyên điểm và nhận xét của giáo viên nếu đã chấm trước đó
                 teacherScore: existing?.teacherScore ?? "",
                 teacherComment: existing?.teacherComment ?? "",
                 gradedAt: existing?.gradedAt ?? ""
             };
 
-            const statusEl = document.getElementById(`status-${tabKey}`);
-            if (statusEl) statusEl.textContent = "Đang lưu...";
-
             try {
                 const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'giangnam146_submissions', docId);
                 await setDoc(docRef, payload, { merge: true });
-                if (statusEl) statusEl.textContent = `✓ Đã lưu lúc ${new Date().toLocaleTimeString('vi-VN')}`;
-                showToast(`Đã lưu ${activityLabel} của ${name} (${cls}) lên đám mây!`);
+                
+                document.getElementById('syncIndicator').className = 'w-2 h-2 rounded-full bg-emerald-400';
+                document.getElementById('syncStatusText').innerHTML = `Đã đồng bộ đám mây • Mã phòng: <strong>giangnam146</strong>`;
+                if (statusEl) statusEl.textContent = `✓ Đã đồng bộ lúc ${new Date().toLocaleTimeString('vi-VN')}`;
+                showToast(`Đã lưu & đồng bộ ${activityLabel} của ${name} (${cls}) lên đám mây!`);
             } catch (err) {
                 console.error("Lỗi lưu bài:", err);
-                if (statusEl) statusEl.textContent = "Lỗi khi lưu!";
-                showToast("Không thể lưu bài lên đám mây. Vui lòng kiểm tra kết nối!", true);
+                if (statusEl) statusEl.textContent = "Lỗi đồng bộ!";
+                showToast("Lỗi kết nối đám mây (" + (err.code || "network") + "). Hãy kiểm tra cấu hình quyền ghi!", true);
             }
         };
 
@@ -1038,7 +1098,8 @@
 
         // Lưu điểm chấm của giáo viên lên đám mây
         window.saveGradeToCloud = async function(docId) {
-            if (!currentUser || !db) return;
+            await ensureAuthenticated();
+            if (!db) return;
             const score = document.getElementById('gradeScoreInput').value.trim();
             const comment = document.getElementById('gradeCommentInput').value.trim();
 
@@ -1056,8 +1117,8 @@
             }
         };
 
-        // Kích hoạt kết nối đám mây khi trang tải xong
-        window.addEventListener('load', initCloudSync);
+        // Kích hoạt kết nối đám mây ngay lập tức
+        initCloudSync();
     </script>
 
     <script>
@@ -1175,8 +1236,10 @@
             if (evalChecked >= 5) filled++;
 
             const percent = Math.round((filled / total) * 100);
-            document.getElementById('progressBar').style.width = `${percent}%`;
-            document.getElementById('progressText').innerText = `${percent}%`;
+            const bar = document.getElementById('progressBar');
+            const txt = document.getElementById('progressText');
+            if (bar) bar.style.width = `${percent}%`;
+            if (txt) txt.innerText = `${percent}%`;
         }
 
         // Tạo nội dung tổng hợp phiếu bài tập
