@@ -54,7 +54,7 @@
                     </div>
                     <div>
                         <span class="text-xs font-semibold uppercase tracking-wider text-blue-200">Hoạt động trải nghiệm, hướng nghiệp</span>
-                        <h1 class="text-xl md:text-2xl font-bold leading-tight">Phòng Thực Hành: Trách Nhiệm Với Gia Đình</h1>
+                        <h1 id="mainTopicTitle" class="text-xl md:text-2xl font-bold leading-tight">Phòng Thực Hành: Trách Nhiệm Với Gia Đình</h1>
                     </div>
                 </div>
 
@@ -83,48 +83,54 @@
                 <span id="syncStatusText">Đang kết nối hệ thống lưu trữ đám mây (Mã lớp: <strong>giangnam146</strong>)...</span>
             </div>
             <div class="flex items-center gap-3">
-                <span id="loadedStudentBanner" class="hidden bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/30 font-medium"></span>
+                <span id="loadedStudentBanner" class="hidden bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded border border-emerald-500/30 font-medium"></span>
+                <button onclick="resetForNewStudent()" class="text-sky-300 hover:text-white underline font-semibold">
+                    + Học sinh mới
+                </button>
                 <button onclick="openLoadWorkModal()" class="text-amber-300 hover:text-amber-200 underline font-semibold">
                     Tải lại bài đã lưu từ đám mây
+                </button>
+                <button onclick="openConfigModal()" class="text-blue-300 hover:text-white underline">
+                    Cấu hình kết nối
                 </button>
             </div>
         </div>
     </div>
 
+    <!-- Topic Switcher Bar (Chủ đề 4 & Chủ đề 5) -->
+    <div class="bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Chọn Chủ Đề:</span>
+                <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+                    <button onclick="switchTopic('cd4')" id="topic-btn-cd4" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-blue-600 text-white shadow-sm">
+                        Chủ đề 4: Trách nhiệm với gia đình
+                    </button>
+                    <button onclick="switchTopic('cd5')" id="topic-btn-cd5" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900">
+                        Chủ đề 5: Xây dựng cộng đồng
+                    </button>
+                </div>
+            </div>
+            <div class="text-xs text-slate-500 font-medium">
+                Đang xem: <strong id="currentTopicBadge" class="text-blue-700">Chủ đề 4 (Trang 38 - 40)</strong>
+            </div>
+        </div>
+    </div>
+
     <!-- Navigation Tabs -->
-    <nav class="max-w-6xl mx-auto w-full px-4 pt-6">
+    <nav class="max-w-6xl mx-auto w-full px-4 pt-5">
         <div class="flex overflow-x-auto pb-2 gap-2 no-scrollbar" id="tabContainer">
-            <button onclick="switchTab('hd4')" id="btn-hd4" class="tab-active whitespace-nowrap px-4 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 border border-slate-200/60">
-                <span class="w-6 h-6 rounded-full bg-amber-400 text-slate-900 flex items-center justify-center text-xs font-bold">4</span>
-                Chăm sóc chu đáo
-            </button>
-            <button onclick="switchTab('hd5')" id="btn-hd5" class="tab-inactive whitespace-nowrap px-4 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 border border-slate-200">
-                <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs font-bold">5</span>
-                Giải quyết vấn đề
-            </button>
-            <button onclick="switchTab('hd6')" id="btn-hd6" class="tab-inactive whitespace-nowrap px-4 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 border border-slate-200">
-                <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs font-bold">6</span>
-                Tổ chức cuộc sống
-            </button>
-            <button onclick="switchTab('hd7')" id="btn-hd7" class="tab-inactive whitespace-nowrap px-4 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 border border-slate-200">
-                <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs font-bold">7</span>
-                Chi tiêu & Lối sống
-            </button>
-            <button onclick="switchTab('hd8')" id="btn-hd8" class="tab-inactive whitespace-nowrap px-4 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 border border-slate-200">
-                <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs font-bold">8</span>
-                Trách nhiệm người con
-            </button>
-            <button onclick="switchTab('eval')" id="btn-eval" class="tab-inactive whitespace-nowrap px-4 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 border border-slate-200">
-                <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>
-                Đánh giá cuối chủ đề
-            </button>
+            <!-- Rendered dynamically based on selected Topic -->
         </div>
     </nav>
 
     <!-- Main Content Area -->
     <main class="max-w-6xl mx-auto w-full px-4 py-6 flex-grow">
 
-        <!-- ==================== HOẠT ĐỘNG 4 ==================== -->
+        <!-- ===================================================================== -->
+        <!-- ============================= CHỦ ĐỀ 4 ============================== -->
+        <!-- ===================================================================== -->
+        <div id="topic-container-cd4" class="space-y-6">
         <section id="tab-hd4" class="tab-content space-y-6">
             <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
                 <div class="flex items-center gap-3 mb-4">
@@ -511,6 +517,430 @@
                 <p id="status-eval" class="text-center text-sm font-bold text-emerald-700 mt-3"></p>
             </div>
         </section>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- ============================= CHỦ ĐỀ 5 ============================== -->
+        <!-- ===================================================================== -->
+        <div id="topic-container-cd5" class="hidden space-y-6">
+
+            <!-- ==================== CĐ5 - HOẠT ĐỘNG 1 ==================== -->
+            <section id="tab-cd5_hd1" class="tab-content-cd5 space-y-6">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="bg-teal-100 text-teal-800 font-bold px-3 py-1 rounded-lg text-sm">HOẠT ĐỘNG 1</span>
+                        <h2 class="text-xl font-bold text-teal-700">Tìm hiểu biểu hiện của sự chủ động và tự tin thiết lập các mối quan hệ xã hội, sẵn sàng chia sẻ giúp đỡ cộng đồng</h2>
+                    </div>
+
+                    <!-- Nhiệm vụ 1 -->
+                    <div class="mt-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h3 class="font-bold text-slate-800 text-base border-l-4 border-teal-600 pl-3 mb-2">
+                            1. Chia sẻ các biểu hiện của sự chủ động, tự tin thiết lập các mối quan hệ xã hội và sẵn sàng chia sẻ giúp đỡ cộng đồng
+                        </h3>
+                        <p class="text-xs text-slate-600 mb-3">
+                            Gợi ý: Mạnh dạn giao tiếp, cởi mở, tôn trọng, thiện chí, lắng nghe tích cực; Tự nguyện chia sẻ, tích cực tham gia quyên góp, ủng hộ...
+                        </p>
+                        <textarea id="cd5_hd1_1" rows="3" oninput="updateProgress()" placeholder="Nhập các biểu hiện khác mà em biết hoặc đã quan sát được..." 
+                            class="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                    </div>
+
+                    <!-- Nhiệm vụ 2 -->
+                    <div class="mt-6">
+                        <h3 class="font-bold text-slate-800 text-base border-l-4 border-teal-600 pl-3 mb-3">
+                            2. Thảo luận xác định các biểu hiện trong các trường hợp dưới đây:
+                        </h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Trường hợp 1 -->
+                            <div class="bg-sky-50/70 rounded-xl p-5 border border-sky-200 flex flex-col justify-between">
+                                <div>
+                                    <span class="inline-block bg-sky-700 text-white text-xs font-bold px-2.5 py-1 rounded-md mb-2">Trường hợp 1 (Bạn Tuấn)</span>
+                                    <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                                        Để phấn đấu, rèn luyện trở thành "học sinh 3 tốt", ngay từ đầu năm học, Tuấn đã chủ động làm quen với các bạn ở các khối, lớp khác, tìm kiếm những người bạn thân thiện, dễ gần, thông qua đó để có thêm nhiều bạn mới, học hỏi được nhiều kinh nghiệm trong học tập và giao tiếp. Bên cạnh đó, Tuấn còn tích cực tham gia các hoạt động của trường để phát huy năng khiếu, sở trường của mình, đặc biệt là bóng rổ, bóng chuyền; trong học tập, Tuấn chăm chỉ, chịu khó, hăng hái phát biểu ý kiến xây dựng bài.
+                                    </p>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Biểu hiện của Tuấn:</label>
+                                    <textarea id="cd5_hd1_th1" rows="3" oninput="updateProgress()" placeholder="Xác định biểu hiện chủ động, tự tin thiết lập mối quan hệ của Tuấn..." 
+                                        class="w-full rounded-xl border border-sky-300 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Trường hợp 2 -->
+                            <div class="bg-sky-50/70 rounded-xl p-5 border border-sky-200 flex flex-col justify-between">
+                                <div>
+                                    <span class="inline-block bg-sky-700 text-white text-xs font-bold px-2.5 py-1 rounded-md mb-2">Trường hợp 2 (Bạn Minh & Tiến)</span>
+                                    <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                                        Cuối tuần, Minh đến chơi nhà Tiến và được bạn cho biết ông Hạnh (hàng xóm nhà Tiến) là người khuyết tật, có hoàn cảnh gia đình đặc biệt khó khăn. Minh đã suy nghĩ rất nhiều và kể lại cho người thân, bạn bè về hoàn cảnh của ông Hạnh, đồng thời Minh cùng Tiến vận động mọi người chung tay giúp đỡ ông.
+                                    </p>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Biểu hiện của Minh và Tiến:</label>
+                                    <textarea id="cd5_hd1_th2" rows="3" oninput="updateProgress()" placeholder="Xác định biểu hiện sẵn sàng chia sẻ giúp đỡ cộng đồng của Minh và Tiến..." 
+                                        class="w-full rounded-xl border border-sky-300 bg-white p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nhiệm vụ 3 -->
+                    <div class="mt-6 pt-5 border-t border-slate-100">
+                        <h3 class="font-bold text-slate-800 text-base border-l-4 border-teal-600 pl-3 mb-2">
+                            3. Chia sẻ thêm về những biểu hiện của sự chủ động, tự tin thiết lập các mối quan hệ xã hội và sẵn sàng chia sẻ giúp đỡ cộng đồng mà em đã thể hiện
+                        </h3>
+                        <textarea id="cd5_hd1_3" rows="3" oninput="updateProgress()" placeholder="Kể lại việc làm cụ thể của bản thân em..." 
+                            class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                    </div>
+
+                    <!-- Lưu CĐ5 HĐ1 -->
+                    <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-teal-50/70 p-4 rounded-xl">
+                        <div class="text-xs text-slate-600">
+                            <span class="font-bold text-teal-800 block">Lưu & Đồng bộ Hoạt động 1 (Chủ đề 5)</span>
+                            <span>Lưu bài làm phần này lên đám mây để giáo viên theo dõi ngay lập tức.</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span id="status-cd5_hd1" class="text-xs font-semibold text-emerald-600"></span>
+                            <button onclick="saveActivityToCloud('cd5_hd1', 'CĐ5 - Hoạt động 1')" class="bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                Lưu Hoạt động 1 lên đám mây
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== CĐ5 - HOẠT ĐỘNG 2 & 3 ==================== -->
+            <section id="tab-cd5_hd23" class="tab-content-cd5 hidden space-y-6">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="bg-teal-100 text-teal-800 font-bold px-3 py-1 rounded-lg text-sm">HOẠT ĐỘNG 2 & 3</span>
+                        <h2 class="text-xl font-bold text-teal-700">Giáo dục tình đoàn kết dân tộc, hoà bình, hữu nghị & Quản lí dự án tình nguyện nhân đạo</h2>
+                    </div>
+
+                    <!-- Hoạt động 2 -->
+                    <div class="space-y-4 mt-4">
+                        <h3 class="font-bold text-slate-800 text-base border-l-4 border-teal-600 pl-3">
+                            Hoạt động 2: Tìm hiểu các hoạt động giáo dục tình đoàn kết dân tộc, hoà bình, hữu nghị
+                        </h3>
+                        <p class="text-xs text-slate-500">
+                            Gợi ý các nhóm hoạt động phù hợp với HS THPT: <strong>Truyền thông</strong> (thi tìm hiểu, vẽ tranh cổ động, thuyết trình, tiểu phẩm), <strong>Nhân đạo, từ thiện</strong> (quyên góp, tình nguyện an sinh xã hội, tặng quà), <strong>Giao lưu</strong> (toạ đàm, văn nghệ, thể thao, hội trại)...
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">1. Hoạt động em đã tham gia hoặc đã biết:</label>
+                                <textarea id="cd5_hd2_1" rows="3" oninput="updateProgress()" placeholder="Kể tên và mô tả hoạt động giáo dục tình đoàn kết, hoà bình, hữu nghị..." 
+                                    class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">2. Đề xuất các hoạt động phù hợp với HS THPT (bao gồm hình thức khác):</label>
+                                <textarea id="cd5_hd2_2" rows="3" oninput="updateProgress()" placeholder="Ví dụ: Giao lưu văn hoá trực tuyến, triển lãm ảnh các dân tộc Việt Nam..." 
+                                    class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hoạt động 3 -->
+                    <div class="space-y-4 mt-8 pt-6 border-t border-slate-100">
+                        <h3 class="font-bold text-slate-800 text-base border-l-4 border-teal-600 pl-3">
+                            Hoạt động 3: Tìm hiểu cách quản lí dự án hoạt động tình nguyện nhân đạo
+                        </h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">1. Chia sẻ cách quản lí dự án tình nguyện nhân đạo mà em biết:</label>
+                                <textarea id="cd5_hd3_1" rows="3" oninput="updateProgress()" placeholder="Nêu tên dự án và cách ban tổ chức điều hành, quản lí..." 
+                                    class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">2. Các bước quản lí dự án tình nguyện nhân đạo hiệu quả:</label>
+                                <textarea id="cd5_hd3_2" rows="3" oninput="updateProgress()" placeholder="Gợi ý: Xác định mục tiêu & nguồn lực -> Lập kế hoạch chi tiết -> Phân bổ nguồn lực & phân công công việc -> Giám sát, đánh giá..." 
+                                    class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lưu CĐ5 HĐ2&3 -->
+                    <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-teal-50/70 p-4 rounded-xl">
+                        <div class="text-xs text-slate-600">
+                            <span class="font-bold text-teal-800 block">Lưu & Đồng bộ Hoạt động 2 & 3 (Chủ đề 5)</span>
+                            <span>Lưu bài làm phần này lên đám mây để giáo viên theo dõi ngay lập tức.</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span id="status-cd5_hd23" class="text-xs font-semibold text-emerald-600"></span>
+                            <button onclick="saveActivityToCloud('cd5_hd23', 'CĐ5 - Hoạt động 2 & 3')" class="bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                Lưu Hoạt động 2 & 3 lên đám mây
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== CĐ5 - HOẠT ĐỘNG 6 & 7 ==================== -->
+            <section id="tab-cd5_hd67" class="tab-content-cd5 hidden space-y-6">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="bg-teal-100 text-teal-800 font-bold px-3 py-1 rounded-lg text-sm">HOẠT ĐỘNG 6 & 7</span>
+                        <h2 class="text-xl font-bold text-teal-700">Khám phá các nền văn hoá khác nhau & Thực hiện hoạt động giáo dục tình đoàn kết, hoà bình, hữu nghị</h2>
+                    </div>
+
+                    <!-- Hoạt động 6 -->
+                    <div class="space-y-4 mt-4">
+                        <h3 class="font-bold text-slate-800 text-base border-l-4 border-teal-600 pl-3">
+                            Hoạt động 6: Thể hiện sự hứng thú, ham hiểu biết khi khám phá các nền văn hoá khác nhau và thái độ tôn trọng sự khác biệt
+                        </h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">1. Sự hứng thú, ham hiểu biết của bản thân khi khám phá các nền văn hoá:</label>
+                                <textarea id="cd5_hd6_1" rows="3" oninput="updateProgress()" placeholder="Ví dụ: Tìm hiểu phong tục, lễ hội truyền thống, làn điệu dân ca, trang phục, ẩm thực..." 
+                                    class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">2 & 3. Dàn ý bài thuyết trình về tôn trọng sự khác biệt giữa các nền văn hoá:</label>
+                                <textarea id="cd5_hd6_2" rows="3" oninput="updateProgress()" placeholder="Nêu đặc điểm khác biệt, nguồn gốc, ý nghĩa của sự đa dạng văn hoá và hành vi thể hiện sự tôn trọng..." 
+                                    class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hoạt động 7 -->
+                    <div class="space-y-4 mt-8 pt-6 border-t border-slate-100">
+                        <h3 class="font-bold text-slate-800 text-base border-l-4 border-teal-600 pl-3">
+                            Hoạt động 7: Thực hiện hoạt động giáo dục tình đoàn kết dân tộc, hoà bình, hữu nghị
+                        </h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">1. Nội dung và thiết kế hoạt động đã lựa chọn:</label>
+                                <textarea id="cd5_hd7_1" rows="3" oninput="updateProgress()" placeholder="Ví dụ: Quyên góp ủng hộ trẻ em vùng cao; Giới thiệu Việt Nam với bạn bè quốc tế; Viết thư hoà bình..." 
+                                    class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">2 & 3. Báo cáo kết quả thực hiện hoạt động (Thuyết trình / Văn nghệ / Triển lãm...):</label>
+                                <textarea id="cd5_hd7_2" rows="3" oninput="updateProgress()" placeholder="Ghi lại quá trình thực hiện, hình thức báo cáo và kết quả đạt được..." 
+                                    class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lưu CĐ5 HĐ6&7 -->
+                    <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-teal-50/70 p-4 rounded-xl">
+                        <div class="text-xs text-slate-600">
+                            <span class="font-bold text-teal-800 block">Lưu & Đồng bộ Hoạt động 6 & 7 (Chủ đề 5)</span>
+                            <span>Lưu bài làm phần này lên đám mây để giáo viên theo dõi ngay lập tức.</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span id="status-cd5_hd67" class="text-xs font-semibold text-emerald-600"></span>
+                            <button onclick="saveActivityToCloud('cd5_hd67', 'CĐ5 - Hoạt động 6 & 7')" class="bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                Lưu Hoạt động 6 & 7 lên đám mây
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== CĐ5 - HOẠT ĐỘNG 8 ==================== -->
+            <section id="tab-cd5_hd8" class="tab-content-cd5 hidden space-y-6">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="bg-teal-100 text-teal-800 font-bold px-3 py-1 rounded-lg text-sm">HOẠT ĐỘNG 8</span>
+                        <h2 class="text-xl font-bold text-teal-700">Lập và thực hiện kế hoạch dự án hoạt động tình nguyện nhân đạo và biện pháp quản lí dự án</h2>
+                    </div>
+
+                    <!-- Lựa chọn tên dự án -->
+                    <div class="mt-4">
+                        <h3 class="font-bold text-slate-800 text-base border-l-4 border-teal-600 pl-3 mb-3">
+                            1. Lựa chọn tên dự án hoạt động tình nguyện nhân đạo:
+                        </h3>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-3">
+                            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-teal-50/50 transition">
+                                <input type="radio" name="cd5_hd8_proj" value="Áo ấm tặng trẻ em vùng cao" onchange="updateProgress()" class="text-teal-600 focus:ring-teal-500">
+                                <span class="text-xs font-semibold text-slate-700">Áo ấm tặng trẻ em vùng cao</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-teal-50/50 transition">
+                                <input type="radio" name="cd5_hd8_proj" value="Ngày hội sách quê em" onchange="updateProgress()" class="text-teal-600 focus:ring-teal-500">
+                                <span class="text-xs font-semibold text-slate-700">Ngày hội sách quê em</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-teal-50/50 transition">
+                                <input type="radio" name="cd5_hd8_proj" value="Nhịp cầu yêu thương" onchange="updateProgress()" class="text-teal-600 focus:ring-teal-500">
+                                <span class="text-xs font-semibold text-slate-700">Nhịp cầu yêu thương</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-teal-50/50 transition">
+                                <input type="radio" name="cd5_hd8_proj" value="Vầng trăng cho em" onchange="updateProgress()" class="text-teal-600 focus:ring-teal-500">
+                                <span class="text-xs font-semibold text-slate-700">Vầng trăng cho em</span>
+                            </label>
+                        </div>
+                        <input type="text" id="cd5_hd8_other" oninput="updateProgress()" placeholder="Hoặc nhập tên dự án tình nguyện khác của nhóm/em..." 
+                            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    </div>
+
+                    <!-- Khung Kế hoạch dự án chi tiết (Trang 47-48) -->
+                    <div class="mt-6 space-y-4">
+                        <h3 class="font-bold text-slate-800 text-base border-l-4 border-teal-600 pl-3">
+                            2 & 3. Xây dựng bản kế hoạch dự án, biện pháp quản lí và báo cáo kết quả:
+                        </h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">• Bối cảnh, sự cần thiết & Đối tượng hưởng lợi:</label>
+                                <textarea id="cd5_hd8_context" rows="3" oninput="updateProgress()" placeholder="Nêu lí do thực hiện dự án và đối tượng được hỗ trợ..." 
+                                    class="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                            </div>
+                            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">• Mục tiêu của dự án:</label>
+                                <textarea id="cd5_hd8_goal" rows="3" oninput="updateProgress()" placeholder="Mục tiêu chia sẻ, khích lệ, lan toả tinh thần tương thân tương ái..." 
+                                    class="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                            </div>
+                            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">• Nội dung & Tiến độ công việc:</label>
+                                <textarea id="cd5_hd8_content" rows="3" oninput="updateProgress()" placeholder="Các bước quyên góp, phân loại, trao quà và mốc thời gian cụ thể..." 
+                                    class="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                            </div>
+                            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">• Phân công trách nhiệm (Quản lí dự án) & Kết quả đạt được:</label>
+                                <textarea id="cd5_hd8_manage" rows="3" oninput="updateProgress()" placeholder="Phân công ban chỉ đạo, đầu mối tiếp nhận, giám sát nguồn lực và kết quả thực tế..." 
+                                    class="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lưu CĐ5 HĐ8 -->
+                    <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-teal-50/70 p-4 rounded-xl">
+                        <div class="text-xs text-slate-600">
+                            <span class="font-bold text-teal-800 block">Lưu & Đồng bộ Hoạt động 8 (Chủ đề 5)</span>
+                            <span>Lưu bản kế hoạch dự án lên đám mây để giáo viên theo dõi ngay lập tức.</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span id="status-cd5_hd8" class="text-xs font-semibold text-emerald-600"></span>
+                            <button onclick="saveActivityToCloud('cd5_hd8', 'CĐ5 - Hoạt động 8')" class="bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                Lưu Hoạt động 8 lên đám mây
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== CĐ5 - HOẠT ĐỘNG 9 & 10 ==================== -->
+            <section id="tab-cd5_hd910" class="tab-content-cd5 hidden space-y-6">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="bg-teal-100 text-teal-800 font-bold px-3 py-1 rounded-lg text-sm">HOẠT ĐỘNG 9 & 10</span>
+                        <h2 class="text-xl font-bold text-teal-700">Đánh giá ý nghĩa của hoạt động xã hội & Tham gia hoạt động xây dựng cộng đồng nơi em sinh sống</h2>
+                    </div>
+
+                    <!-- Hoạt động 9 -->
+                    <div class="space-y-4 mt-4">
+                        <h3 class="font-bold text-slate-800 text-base border-l-4 border-teal-600 pl-3">
+                            Hoạt động 9: Đánh giá ý nghĩa của hoạt động xã hội mà em đã tham gia
+                        </h3>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-amber-50/60 p-3.5 rounded-xl border border-amber-200">
+                                <label class="block text-xs font-bold text-amber-900 mb-1">1. Ý nghĩa đối với bản thân:</label>
+                                <textarea id="cd5_hd9_self" rows="3" oninput="updateProgress()" placeholder="Trưởng thành hơn về mặt xã hội, cuộc sống phong phú, có ý nghĩa..." 
+                                    class="w-full rounded-lg border border-amber-300 bg-white p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                            </div>
+                            <div class="bg-amber-50/60 p-3.5 rounded-xl border border-amber-200">
+                                <label class="block text-xs font-bold text-amber-900 mb-1">2. Ý nghĩa đối với gia đình:</label>
+                                <textarea id="cd5_hd9_family" rows="3" oninput="updateProgress()" placeholder="Mở rộng mối quan hệ, gần gũi với mọi người trong cộng đồng..." 
+                                    class="w-full rounded-lg border border-amber-300 bg-white p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                            </div>
+                            <div class="bg-amber-50/60 p-3.5 rounded-xl border border-amber-200">
+                                <label class="block text-xs font-bold text-amber-900 mb-1">3. Ý nghĩa đối với xã hội:</label>
+                                <textarea id="cd5_hd9_society" rows="3" oninput="updateProgress()" placeholder="Gắn kết cộng đồng, giúp xã hội phát triển tốt đẹp hơn..." 
+                                    class="w-full rounded-lg border border-amber-300 bg-white p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hoạt động 10 -->
+                    <div class="space-y-4 mt-8 pt-6 border-t border-slate-100">
+                        <h3 class="font-bold text-slate-800 text-base border-l-4 border-teal-600 pl-3">
+                            Hoạt động 10: Tham gia các hoạt động xây dựng cộng đồng nơi em sinh sống
+                        </h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">1. Hoạt động xây dựng cộng đồng em lựa chọn tham gia:</label>
+                                <textarea id="cd5_hd10_1" rows="3" oninput="updateProgress()" placeholder="Gợi ý: Vệ sinh đường làng, ngõ xóm; Tuyên truyền bảo vệ môi trường; Thể dục thể thao; Phòng chống tệ nạn xã hội..." 
+                                    class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">2 & 3. Báo cáo kết quả, sản phẩm, cảm xúc & kinh nghiệm rút ra:</label>
+                                <textarea id="cd5_hd10_2" rows="3" oninput="updateProgress()" placeholder="Ghi lại kết quả thực hiện, cảm xúc và các biện pháp tham gia xây dựng cộng đồng..." 
+                                    class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lưu CĐ5 HĐ9&10 -->
+                    <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-teal-50/70 p-4 rounded-xl">
+                        <div class="text-xs text-slate-600">
+                            <span class="font-bold text-teal-800 block">Lưu & Đồng bộ Hoạt động 9 & 10 (Chủ đề 5)</span>
+                            <span>Lưu bài làm phần này lên đám mây để giáo viên theo dõi ngay lập tức.</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span id="status-cd5_hd910" class="text-xs font-semibold text-emerald-600"></span>
+                            <button onclick="saveActivityToCloud('cd5_hd910', 'CĐ5 - Hoạt động 9 & 10')" class="bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                Lưu Hoạt động 9 & 10 lên đám mây
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== CĐ5 - ĐÁNH GIÁ CUỐI CHỦ ĐỀ 5 ==================== -->
+            <section id="tab-cd5_eval" class="tab-content-cd5 hidden space-y-6">
+                <div class="bg-teal-50/60 rounded-2xl p-6 shadow-sm border-2 border-teal-200">
+                    <div class="text-center mb-6">
+                        <h2 class="text-2xl font-extrabold text-teal-800 tracking-wide uppercase">ĐÁNH GIÁ CUỐI CHỦ ĐỀ 5</h2>
+                        <p class="text-sm text-slate-600 mt-1">Học sinh tự đánh giá mức độ đạt được qua 12 tiêu chí của Chủ đề 5 (Trang 50):</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-teal-200 overflow-hidden shadow-sm">
+                        <div class="divide-y divide-slate-100" id="criteriaListCd5">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Tổng kết mức độ CĐ5 -->
+                    <div class="mt-6 bg-white p-5 rounded-xl border border-teal-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div>
+                            <span class="font-bold text-slate-800 text-base">Mức độ em đạt được chung Chủ đề 5:</span>
+                            <p class="text-xs text-slate-500">Tự động gợi ý dựa trên số tiêu chí đạt (hoặc em có thể tự chọn)</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="finalResultCd5" value="Đạt" class="peer sr-only">
+                                <span class="px-5 py-2.5 rounded-xl border-2 border-slate-200 font-bold text-sm text-slate-600 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 peer-checked:text-emerald-700 inline-block transition">
+                                    ✓ ĐẠT
+                                </span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="finalResultCd5" value="Chưa đạt" class="peer sr-only">
+                                <span class="px-5 py-2.5 rounded-xl border-2 border-slate-200 font-bold text-sm text-slate-600 peer-checked:border-rose-600 peer-checked:bg-rose-50 peer-checked:text-rose-700 inline-block transition">
+                                    ✕ CHƯA ĐẠT
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Nút nộp Chủ đề 5 -->
+                    <div class="mt-8 flex flex-wrap justify-center gap-4">
+                        <button onclick="saveActivityToCloud('cd5_eval', 'Toàn bộ Chủ đề 5 & Đánh giá')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-600/25 transition flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                            </svg>
+                            Nộp toàn bộ Chủ đề 5 lên Đám Mây
+                        </button>
+                        <button onclick="openSummaryModal()" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-teal-600/25 transition flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            Xem & Xuất Phiếu Chủ Đề 5
+                        </button>
+                    </div>
+                    <p id="status-cd5_eval" class="text-center text-sm font-bold text-emerald-700 mt-3"></p>
+                </div>
+            </section>
+        </div>
 
     </main>
 
@@ -625,22 +1055,63 @@
         <span id="globalToastMsg">Thông báo</span>
     </div>
 
+    <!-- Modal Hướng dẫn & Cấu hình kết nối Firebase (khi chạy ngoài GitHub Pages / file://) -->
+    <div id="configModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-slate-800 text-white flex items-center justify-between">
+                <h3 class="font-bold text-base">Cấu Hình Quyền Ghi & Kết Nối Đám Mây</h3>
+                <button onclick="closeConfigModal()" class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
+            </div>
+            <div class="p-5 space-y-4 text-xs text-slate-700">
+                <div class="bg-amber-50 border border-amber-200 p-3.5 rounded-xl space-y-2">
+                    <p class="font-bold text-amber-900">Nếu gặp lỗi <code>permission-denied</code> trên Firebase (giangnam146-8081e):</p>
+                    <p>1. Vào <strong>Firestore Database</strong> → chọn tab <strong>Rules</strong> (Quy tắc).</p>
+                    <p>2. Đổi dòng <code>allow read, write: if false;</code> thành:</p>
+                    <pre class="bg-slate-900 text-emerald-300 p-2.5 rounded-lg overflow-x-auto font-mono text-[11px]">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}</pre>
+                    <p>3. Nhấn <strong>Publish</strong> (Xuất bản) để cho phép học sinh nộp bài ngay lập tức.</p>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Web API Key của dự án Firebase (tuỳ chọn):</label>
+                    <input type="text" id="customApiKeyInput" placeholder="Dán apiKey từ Project Settings nếu bật Authentication..." 
+                        class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button onclick="closeConfigModal()" class="px-4 py-2 rounded-xl border border-slate-300 font-semibold">Đóng</button>
+                    <button onclick="applyCustomApiKey()" class="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700">Lưu & Kết nối lại</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Cấu hình kết nối đám mây (hỗ trợ chạy cả trong môi trường nhúng và GitHub Pages)
+        // Phân biệt môi trường nhúng và môi trường ngoài (GitHub Pages / file cục bộ)
+        const isEmbeddedEnv = typeof __firebase_config !== 'undefined';
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'giangnam146';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' 
-            ? JSON.parse(__firebase_config) 
-            : { 
-                apiKey: "AIzaSyDummyKeyForGitHubPagesFallback",
+        let runtimeApiKey = "";
+
+        function buildFirebaseConfig() {
+            if (isEmbeddedEnv) {
+                return JSON.parse(__firebase_config);
+            }
+            return {
+                apiKey: runtimeApiKey || "AIzaSyGiangnam146PublicClientKey",
                 authDomain: "giangnam146-8081e.firebaseapp.com",
                 projectId: "giangnam146-8081e",
                 storageBucket: "giangnam146-8081e.appspot.com",
-                appId: "1:000000000000:web:giangnam146"
+                appId: "1:8081:web:giangnam146"
             };
+        }
 
         let app, auth, db, currentUser = null;
         let allSubmissions = [];
@@ -648,14 +1119,55 @@
         let activeDocId = null;
         let authPromise = null;
         let isListenerAttached = false;
+        let unsubscribeSnapshot = null;
 
-        try {
-            app = initializeApp(firebaseConfig);
-            auth = getAuth(app);
-            db = getFirestore(app);
-        } catch (err) {
-            console.error("Lỗi khởi tạo kết nối:", err);
+        function initFirebaseInstance() {
+            try {
+                const instanceName = "app_" + Date.now();
+                app = initializeApp(buildFirebaseConfig(), instanceName);
+                auth = getAuth(app);
+                db = getFirestore(app);
+            } catch (err) {
+                console.error("Lỗi khởi tạo kết nối:", err);
+            }
         }
+
+        initFirebaseInstance();
+
+        // Lấy đúng đường dẫn Collection theo cấu trúc đã tạo trên Firebase (submissions/giangnam/students)
+        function getSubmissionsCollectionRef() {
+            if (isEmbeddedEnv) {
+                return collection(db, 'artifacts', appId, 'public', 'data', 'giangnam146_submissions');
+            }
+            return collection(db, 'submissions', 'giangnam', 'students');
+        }
+
+        function getSubmissionDocRef(docId) {
+            if (isEmbeddedEnv) {
+                return doc(db, 'artifacts', appId, 'public', 'data', 'giangnam146_submissions', docId);
+            }
+            return doc(db, 'submissions', 'giangnam', 'students', docId);
+        }
+
+        window.openConfigModal = function() {
+            document.getElementById('configModal').classList.remove('hidden');
+        };
+        window.closeConfigModal = function() {
+            document.getElementById('configModal').classList.add('hidden');
+        };
+        window.applyCustomApiKey = async function() {
+            runtimeApiKey = document.getElementById('customApiKeyInput').value.trim();
+            currentUser = null;
+            isListenerAttached = false;
+            if (unsubscribeSnapshot) {
+                unsubscribeSnapshot();
+                unsubscribeSnapshot = null;
+            }
+            initFirebaseInstance();
+            closeConfigModal();
+            showToast("Đang kết nối lại với cấu hình mới...");
+            await initCloudSync();
+        };
 
         // Hiển thị thông báo nhanh (thay thế alert)
         window.showToast = function(msg, isError = false) {
@@ -667,7 +1179,7 @@
             text.textContent = msg;
             toast.classList.remove('hidden');
             clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3500);
+            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 4000);
         };
 
         // Đảm bảo xác thực xong trước khi thao tác dữ liệu (RULE 3)
@@ -679,70 +1191,21 @@
                     try {
                         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                             const cred = await signInWithCustomToken(auth, __initial_auth_token);
-                            currentUser = cred.user;
-                        } else {
-                            const cred = await signInAnonymously(auth);
-                            currentUser = cred.user;
-                        }
-                        return currentUser;
-                    } catch (err) {
-                        console.warn("Xác thực ẩn danh gặp giới hạn trên tên miền ngoài, chuyển sang chế độ đồng bộ trực tiếp:", err);
-                        // Cho phép tiếp tục nếu Firestore rules ở chế độ mở cho lớp học
-                        currentUser = { uid: 'student_' + Date.now() };
-                        return currentUser;
-                    } finally {
-                        authPromise = null;
-                    }
-                })();
-            }
-            return await authPromise;
-        }
-
-        // Lắng nghe dữ liệu thời gian thực
-        async function initCloudSync() {
-            if (!db || isListenerAttached) return;
-            await ensureAuthenticated();
-            if (!currentUser) return;
-
-            isListenerAttached = true;
-            document.getElementById('syncIndicator').className = 'w-2 h-2 rounded-full bg-emerald-400';
-            document.getElementById('syncStatusText').innerHTML = `Đã kết nối đám mây • Đồng bộ trực tuyến (Mã phòng: <strong>giangnam146</strong>)`;
-
-            // Lắng nghe dữ liệu thời gian thực theo đường dẫn chuẩn RULE 1
-            const submissionsCol = collection(db, 'artifacts', appId, 'public', 'data', 'giangnam146_submissions');
-            onSnapshot(submissionsCol, (snapshot) => {
-                allSubmissions = [];
-                snapshot.forEach(docSnap => {
-                    allSubmissions.push({ id: docSnap.id, ...docSnap.data() });
-                });
-                // Sắp xếp mới nhất lên đầu trong bộ nhớ (RULE 2)
-                allSubmissions.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-
-                document.getElementById('submissionCountBadge').textContent = allSubmissions.length;
-                renderTeacherList();
-                renderStudentPickList();
-                if (selectedTeacherDocId) {
-                    renderTeacherDetail(selectedTeacherDocId);
-                }
-            }, (error) => {
-                console.error("Lỗi đồng bộ dữ liệu:", error);
-                document.getElementById('syncIndicator').className = 'w-2 h-2 rounded-full bg-amber-400';
-                document.getElementById('syncStatusText').innerHTML = `Sẵn sàng lưu bài • Mã phòng: <strong>giangnam146</strong>`;
-            });
-        }
-
-        // Thu thập toàn bộ dữ liệu hiện tại trên form
+        // Thu thập toàn bộ dữ liệu hiện tại trên form (cả Chủ đề 4 và Chủ đề 5)
         function collectFormData() {
             const criteriaResults = evaluationCriteria.map((_, idx) => {
                 return document.querySelector(`input[name="crit_${idx}"]:checked`)?.value || "";
             });
+            const criteriaResultsCd5 = evaluationCriteriaCd5.map((_, idx) => {
+                return document.querySelector(`input[name="crit5_${idx}"]:checked`)?.value || "";
+            });
 
-            const progressEl = document.getElementById('progressText');
-            const progressVal = progressEl ? progressEl.innerText : calcCurrentProgress() + '%';
+            const progressVal = calcCurrentProgress() + '%';
 
             return {
                 studentName: document.getElementById('studentName').value.trim(),
                 studentClass: document.getElementById('studentClass').value.trim(),
+                // Dữ liệu Chủ đề 4
                 hd4_th1: document.getElementById('hd4_th1').value,
                 hd4_th2: document.getElementById('hd4_th2').value,
                 hd4_nv2: document.getElementById('hd4_nv2').value,
@@ -762,11 +1225,59 @@
                 hd8_3: document.getElementById('hd8_3').value,
                 criteriaResults: criteriaResults,
                 finalResult: document.querySelector('input[name="finalResult"]:checked')?.value || "",
+                // Dữ liệu Chủ đề 5
+                cd5_hd1_1: document.getElementById('cd5_hd1_1').value,
+                cd5_hd1_th1: document.getElementById('cd5_hd1_th1').value,
+                cd5_hd1_th2: document.getElementById('cd5_hd1_th2').value,
+                cd5_hd1_3: document.getElementById('cd5_hd1_3').value,
+                cd5_hd2_1: document.getElementById('cd5_hd2_1').value,
+                cd5_hd2_2: document.getElementById('cd5_hd2_2').value,
+                cd5_hd3_1: document.getElementById('cd5_hd3_1').value,
+                cd5_hd3_2: document.getElementById('cd5_hd3_2').value,
+                cd5_hd6_1: document.getElementById('cd5_hd6_1').value,
+                cd5_hd6_2: document.getElementById('cd5_hd6_2').value,
+                cd5_hd7_1: document.getElementById('cd5_hd7_1').value,
+                cd5_hd7_2: document.getElementById('cd5_hd7_2').value,
+                cd5_hd8_proj: document.querySelector('input[name="cd5_hd8_proj"]:checked')?.value || "",
+                cd5_hd8_other: document.getElementById('cd5_hd8_other').value,
+                cd5_hd8_context: document.getElementById('cd5_hd8_context').value,
+                cd5_hd8_goal: document.getElementById('cd5_hd8_goal').value,
+                cd5_hd8_content: document.getElementById('cd5_hd8_content').value,
+                cd5_hd8_manage: document.getElementById('cd5_hd8_manage').value,
+                cd5_hd9_self: document.getElementById('cd5_hd9_self').value,
+                cd5_hd9_family: document.getElementById('cd5_hd9_family').value,
+                cd5_hd9_society: document.getElementById('cd5_hd9_society').value,
+                cd5_hd10_1: document.getElementById('cd5_hd10_1').value,
+                cd5_hd10_2: document.getElementById('cd5_hd10_2').value,
+                criteriaResultsCd5: criteriaResultsCd5,
+                finalResultCd5: document.querySelector('input[name="finalResultCd5"]:checked')?.value || "",
                 progressPercent: progressVal
             };
         }
 
         function calcCurrentProgress() {
+            if (currentTopic === 'cd5') {
+                const textIds5 = [
+                    'cd5_hd1_1', 'cd5_hd1_th1', 'cd5_hd1_th2', 'cd5_hd1_3',
+                    'cd5_hd2_1', 'cd5_hd2_2', 'cd5_hd3_1', 'cd5_hd3_2',
+                    'cd5_hd6_1', 'cd5_hd6_2', 'cd5_hd7_1', 'cd5_hd7_2',
+                    'cd5_hd8_context', 'cd5_hd8_goal', 'cd5_hd8_content', 'cd5_hd8_manage',
+                    'cd5_hd9_self', 'cd5_hd9_family', 'cd5_hd9_society',
+                    'cd5_hd10_1', 'cd5_hd10_2'
+                ];
+                let filled5 = 0;
+                const total5 = textIds5.length + 2;
+                textIds5.forEach(id => {
+                    if (document.getElementById(id)?.value.trim().length > 0) filled5++;
+                });
+                const projRadio = document.querySelector('input[name="cd5_hd8_proj"]:checked');
+                const projOther = document.getElementById('cd5_hd8_other')?.value.trim() || "";
+                if (projRadio || projOther.length > 0) filled5++;
+                const eval5Checked = document.querySelectorAll('input[name^="crit5_"]:checked').length;
+                if (eval5Checked >= 6) filled5++;
+                return Math.round((filled5 / total5) * 100);
+            }
+
             const textIds = [
                 'hd4_th1', 'hd4_th2', 'hd4_nv2', 'hd4_nv3',
                 'hd5_hien', 'hd5_emhien', 'hd5_me', 'hd5_nv2',
@@ -788,13 +1299,39 @@
 
         // Tạo mã định danh duy nhất cho học sinh dựa trên Tên + Lớp
         function makeStudentDocId(name, cls) {
-            const raw = `${cls}_${name}`.toLowerCase()
+            const cleanCls = cls.trim().toLowerCase()
                 .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-                .replace(/[^a-z0-9]/g, "_");
-            return raw || `hs_${Date.now()}`;
+                .replace(/đ/g, "d")
+                .replace(/[^a-z0-9]/g, "");
+            const cleanName = name.trim().toLowerCase()
+                .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                .replace(/đ/g, "d")
+                .replace(/[^a-z0-9]+/g, "_")
+                .replace(/^_+|_+$/g, "");
+            return `giangnam146_${cleanCls}_${cleanName}` || `giangnam146_hs_${Date.now()}`;
         }
 
-        // Lưu bài từ từng tab lên đám mây ngay lập tức khi bấm nút
+        // Đặt lại giao diện để học sinh khác nhập bài mới (không ghi đè lên người trước)
+        window.resetForNewStudent = function() {
+            activeDocId = null;
+            document.getElementById('studentName').value = "";
+            document.getElementById('studentClass').value = "";
+            document.querySelectorAll('textarea, input[type="text"]:not(#searchStudentInput):not(#teacherSearchInput):not(#customApiKeyInput)').forEach(el => {
+                el.value = "";
+            });
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+            document.querySelectorAll('[id^="status-"]').forEach(el => el.textContent = "");
+            const banner = document.getElementById('loadedStudentBanner');
+            if (banner) {
+                banner.classList.add('hidden');
+                banner.textContent = "";
+            }
+            updateProgress();
+            document.getElementById('studentName').focus();
+            showToast("Đã sẵn sàng cho học sinh mới! Hãy nhập Họ tên và Lớp của em.");
+        };
+
+        // Lưu bài từ từng tab lên đám mây ngay lập tức vào địa chỉ cố định riêng của từng học sinh
         window.saveActivityToCloud = async function(tabKey, activityLabel) {
             const name = document.getElementById('studentName').value.trim();
             const cls = document.getElementById('studentClass').value.trim();
@@ -814,38 +1351,69 @@
                 initCloudSync();
             }
 
-            const docId = activeDocId || makeStudentDocId(name, cls);
+            // Luôn tính địa chỉ cố định theo đúng Tên + Lớp hiện tại để không bao giờ lưu nhầm sang người khác
+            const docId = makeStudentDocId(name, cls);
             activeDocId = docId;
 
-            const existing = allSubmissions.find(s => s.id === docId);
-            const savedTabs = existing?.savedTabs || {};
+            const existing = allSubmissions.find(s => s.id === docId) || {};
+            const savedTabs = { ...(existing.savedTabs || {}) };
             savedTabs[tabKey] = true;
 
             const formData = collectFormData();
+
+            // Bảo vệ dữ liệu cũ trên đám mây: chỉ cập nhật các ô có nội dung mới hoặc giữ nguyên dữ liệu đã lưu trước đó của chính học sinh này
+            const safeMergedFields = {};
+            Object.keys(formData).forEach(key => {
+                const newVal = formData[key];
+                const oldVal = existing[key];
+                if (Array.isArray(newVal)) {
+                    safeMergedFields[key] = newVal.map((item, idx) => item || (Array.isArray(oldVal) ? oldVal[idx] || "" : ""));
+                } else if (typeof newVal === "string") {
+                    safeMergedFields[key] = newVal.trim() !== "" ? newVal : (oldVal || "");
+                } else {
+                    safeMergedFields[key] = newVal ?? oldVal ?? "";
+                }
+            });
+
             const payload = {
-                ...formData,
+                ...safeMergedFields,
+                studentId: docId,
+                studentName: name,
+                studentClass: cls,
                 class_code: 'giangnam146',
+                storagePath: `submissions/giangnam/students/${docId}`,
                 savedTabs: savedTabs,
                 lastSavedActivity: activityLabel,
+                createdAt: existing.createdAt || Date.now(),
                 updatedAt: Date.now(),
                 updatedAtStr: new Date().toLocaleString('vi-VN'),
-                teacherScore: existing?.teacherScore ?? "",
-                teacherComment: existing?.teacherComment ?? "",
-                gradedAt: existing?.gradedAt ?? ""
+                teacherScore: existing.teacherScore ?? "",
+                teacherComment: existing.teacherComment ?? "",
+                gradedAt: existing.gradedAt ?? ""
             };
 
             try {
-                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'giangnam146_submissions', docId);
+                const docRef = getSubmissionDocRef(docId);
                 await setDoc(docRef, payload, { merge: true });
                 
+                const banner = document.getElementById('loadedStudentBanner');
+                if (banner) {
+                    banner.classList.remove('hidden');
+                    banner.textContent = `Mã lưu cố định: ${docId}`;
+                }
                 document.getElementById('syncIndicator').className = 'w-2 h-2 rounded-full bg-emerald-400';
-                document.getElementById('syncStatusText').innerHTML = `Đã đồng bộ đám mây • Mã phòng: <strong>giangnam146</strong>`;
-                if (statusEl) statusEl.textContent = `✓ Đã đồng bộ lúc ${new Date().toLocaleTimeString('vi-VN')}`;
-                showToast(`Đã lưu & đồng bộ ${activityLabel} của ${name} (${cls}) lên đám mây!`);
+                document.getElementById('syncStatusText').innerHTML = `Đã lưu cố định: <strong>${docId}</strong> • Phòng: <strong>giangnam146</strong>`;
+                if (statusEl) statusEl.textContent = `✓ Đã lưu vĩnh viễn (${docId}) lúc ${new Date().toLocaleTimeString('vi-VN')}`;
+                showToast(`Đã lưu bài của ${name} (${cls}) vào địa chỉ riêng cố định trên đám mây!`);
             } catch (err) {
                 console.error("Lỗi lưu bài:", err);
-                if (statusEl) statusEl.textContent = "Lỗi đồng bộ!";
-                showToast("Lỗi kết nối đám mây (" + (err.code || "network") + "). Hãy kiểm tra cấu hình quyền ghi!", true);
+                if (statusEl) statusEl.textContent = "Lỗi quyền ghi!";
+                if (err.code === 'permission-denied') {
+                    openConfigModal();
+                    showToast("Firestore đang khoá quyền ghi (permission-denied). Hãy bật allow read, write: if true; trong tab Rules!", true);
+                } else {
+                    showToast("Lỗi kết nối đám mây (" + (err.code || "network") + ").", true);
+                }
             }
         };
 
@@ -863,7 +1431,13 @@
                 'hd5_hien', 'hd5_emhien', 'hd5_me', 'hd5_nv2',
                 'hd6_other', 'hd6_report',
                 'hd7_1', 'hd7_2', 'hd7_3',
-                'hd8_1', 'hd8_2', 'hd8_3'
+                'hd8_1', 'hd8_2', 'hd8_3',
+                'cd5_hd1_1', 'cd5_hd1_th1', 'cd5_hd1_th2', 'cd5_hd1_3',
+                'cd5_hd2_1', 'cd5_hd2_2', 'cd5_hd3_1', 'cd5_hd3_2',
+                'cd5_hd6_1', 'cd5_hd6_2', 'cd5_hd7_1', 'cd5_hd7_2',
+                'cd5_hd8_other', 'cd5_hd8_context', 'cd5_hd8_goal', 'cd5_hd8_content', 'cd5_hd8_manage',
+                'cd5_hd9_self', 'cd5_hd9_family', 'cd5_hd9_society',
+                'cd5_hd10_1', 'cd5_hd10_2'
             ];
             textFields.forEach(id => {
                 if (document.getElementById(id)) {
@@ -871,15 +1445,27 @@
                 }
             });
 
-            // Khôi phục radio HĐ6
+            // Khôi phục radio HĐ6 CĐ4
             document.getElementsByName('hd6_choice').forEach(r => {
                 r.checked = (r.value === data.hd6_choice);
             });
 
-            // Khôi phục đánh giá tiêu chí
+            // Khôi phục radio Dự án HĐ8 CĐ5
+            document.getElementsByName('cd5_hd8_proj').forEach(r => {
+                r.checked = (r.value === data.cd5_hd8_proj);
+            });
+
+            // Khôi phục đánh giá tiêu chí CĐ4 & CĐ5
             if (Array.isArray(data.criteriaResults)) {
                 data.criteriaResults.forEach((val, idx) => {
                     document.getElementsByName(`crit_${idx}`).forEach(r => {
+                        r.checked = (r.value === val);
+                    });
+                });
+            }
+            if (Array.isArray(data.criteriaResultsCd5)) {
+                data.criteriaResultsCd5.forEach((val, idx) => {
+                    document.getElementsByName(`crit5_${idx}`).forEach(r => {
                         r.checked = (r.value === val);
                     });
                 });
@@ -888,6 +1474,9 @@
             // Khôi phục kết quả chung
             document.getElementsByName('finalResult').forEach(r => {
                 r.checked = (r.value === data.finalResult);
+            });
+            document.getElementsByName('finalResultCd5').forEach(r => {
+                r.checked = (r.value === data.finalResultCd5);
             });
 
             updateProgress();
@@ -997,16 +1586,23 @@
             if (!s || !container) return;
 
             const act6Text = [s.hd6_choice, s.hd6_other].filter(Boolean).join(" - ") || "(Chưa chọn)";
+            const cd5ProjText = [s.cd5_hd8_proj, s.cd5_hd8_other].filter(Boolean).join(" - ") || "(Chưa chọn)";
             const tabsBadges = [
-                { key: 'hd4', label: 'HĐ 4' },
-                { key: 'hd5', label: 'HĐ 5' },
-                { key: 'hd6', label: 'HĐ 6' },
-                { key: 'hd7', label: 'HĐ 7' },
-                { key: 'hd8', label: 'HĐ 8' },
-                { key: 'eval', label: 'Đánh giá' }
+                { key: 'hd4', label: 'CĐ4-HĐ4' },
+                { key: 'hd5', label: 'CĐ4-HĐ5' },
+                { key: 'hd6', label: 'CĐ4-HĐ6' },
+                { key: 'hd7', label: 'CĐ4-HĐ7' },
+                { key: 'hd8', label: 'CĐ4-HĐ8' },
+                { key: 'eval', label: 'ĐG CĐ4' },
+                { key: 'cd5_hd1', label: 'CĐ5-HĐ1' },
+                { key: 'cd5_hd23', label: 'CĐ5-HĐ2,3' },
+                { key: 'cd5_hd67', label: 'CĐ5-HĐ6,7' },
+                { key: 'cd5_hd8', label: 'CĐ5-HĐ8' },
+                { key: 'cd5_hd910', label: 'CĐ5-HĐ9,10' },
+                { key: 'cd5_eval', label: 'ĐG CĐ5' }
             ].map(t => {
                 const done = s.savedTabs && s.savedTabs[t.key];
-                return `<span class="text-xs font-bold px-2.5 py-1 rounded-lg ${done ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-slate-100 text-slate-400'}">${done ? '✓' : '○'} ${t.label}</span>`;
+                return `<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg ${done ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-slate-100 text-slate-400'}">${done ? '✓' : '○'} ${t.label}</span>`;
             }).join('');
 
             container.innerHTML = `
@@ -1015,7 +1611,8 @@
                     <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-200">
                         <div>
                             <h4 class="text-xl font-extrabold text-slate-900">${s.studentName} <span class="text-sm font-bold text-blue-600 ml-1">(${s.studentClass})</span></h4>
-                            <p class="text-xs text-slate-500 mt-1">Lưu lần cuối: ${s.updatedAtStr || 'Không rõ'} • Tiến độ: <strong>${s.progressPercent || '0%'}</strong></p>
+                            <p class="text-xs text-slate-500 mt-1">Địa chỉ lưu cố định: <code class="bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded font-mono">${s.id}</code></p>
+                            <p class="text-xs text-slate-500 mt-0.5">Lưu lần cuối: ${s.updatedAtStr || 'Không rõ'} • Tiến độ: <strong>${s.progressPercent || '0%'}</strong></p>
                             <div class="flex flex-wrap gap-1.5 mt-2.5">${tabsBadges}</div>
                         </div>
                         <button onclick="loadStudentWorkIntoForm('${s.id}')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
@@ -1049,10 +1646,65 @@
                         </div>
                     </div>
 
-                    <!-- Chi tiết câu trả lời các hoạt động -->
-                    <div class="space-y-4 text-sm">
+                    <!-- BÀI LÀM CHỦ ĐỀ 5 -->
+                    <div class="space-y-3 text-sm">
+                        <div class="bg-teal-700 text-white px-4 py-2 rounded-xl font-bold text-xs uppercase tracking-wider">
+                            Phần A: Bài Thực Hành Chủ Đề 5 — Xây Dựng Cộng Đồng
+                        </div>
+
+                        <div class="bg-teal-50/50 p-4 rounded-xl border border-teal-200">
+                            <h6 class="font-bold text-teal-800 mb-1.5">CĐ5 - HĐ1: Thiết lập quan hệ xã hội & Giúp đỡ cộng đồng</h6>
+                            <p class="mb-1"><strong>• Biểu hiện chia sẻ thêm:</strong> ${s.cd5_hd1_1 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                            <p class="mb-1"><strong>• Trường hợp 1 (Tuấn):</strong> ${s.cd5_hd1_th1 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                            <p class="mb-1"><strong>• Trường hợp 2 (Minh & Tiến):</strong> ${s.cd5_hd1_th2 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                            <p><strong>• Việc làm bản thân đã thể hiện:</strong> ${s.cd5_hd1_3 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                        </div>
+
+                        <div class="bg-teal-50/50 p-4 rounded-xl border border-teal-200">
+                            <h6 class="font-bold text-teal-800 mb-1.5">CĐ5 - HĐ2 & 3: Đoàn kết dân tộc, hoà bình & Quản lí dự án tình nguyện</h6>
+                            <p class="mb-1"><strong>• HĐ giáo dục đoàn kết, hoà bình đã biết:</strong> ${s.cd5_hd2_1 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                            <p class="mb-1"><strong>• Đề xuất HĐ phù hợp HS THPT:</strong> ${s.cd5_hd2_2 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                            <p class="mb-1"><strong>• Cách quản lí dự án đã biết:</strong> ${s.cd5_hd3_1 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                            <p><strong>• Các bước quản lí dự án hiệu quả:</strong> ${s.cd5_hd3_2 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                        </div>
+
+                        <div class="bg-teal-50/50 p-4 rounded-xl border border-teal-200">
+                            <h6 class="font-bold text-teal-800 mb-1.5">CĐ5 - HĐ6 & 7: Khám phá văn hoá & Thực hiện HĐ đoàn kết hữu nghị</h6>
+                            <p class="mb-1"><strong>• Hứng thú khám phá các nền văn hoá:</strong> ${s.cd5_hd6_1 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                            <p class="mb-1"><strong>• Thuyết trình tôn trọng khác biệt văn hoá:</strong> ${s.cd5_hd6_2 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                            <p class="mb-1"><strong>• Thiết kế HĐ giáo dục đoàn kết, hữu nghị:</strong> ${s.cd5_hd7_1 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                            <p><strong>• Báo cáo kết quả thực hiện:</strong> ${s.cd5_hd7_2 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                        </div>
+
+                        <div class="bg-teal-50/50 p-4 rounded-xl border border-teal-200">
+                            <h6 class="font-bold text-teal-800 mb-1.5">CĐ5 - HĐ8: Kế hoạch & Quản lí dự án tình nguyện nhân đạo</h6>
+                            <p class="mb-1"><strong>• Tên dự án lựa chọn:</strong> ${cd5ProjText}</p>
+                            <p class="mb-1"><strong>• Bối cảnh & Đối tượng hưởng lợi:</strong> ${s.cd5_hd8_context || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                            <p class="mb-1"><strong>• Mục tiêu dự án:</strong> ${s.cd5_hd8_goal || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                            <p class="mb-1"><strong>• Nội dung & Tiến độ công việc:</strong> ${s.cd5_hd8_content || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                            <p><strong>• Phân công quản lí & Kết quả đạt được:</strong> ${s.cd5_hd8_manage || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                        </div>
+
+                        <div class="bg-teal-50/50 p-4 rounded-xl border border-teal-200">
+                            <h6 class="font-bold text-teal-800 mb-1.5">CĐ5 - HĐ9 & 10: Ý nghĩa HĐ xã hội & Xây dựng cộng đồng địa phương</h6>
+                            <p class="mb-1"><strong>• Ý nghĩa với bản thân / gia đình / xã hội:</strong> ${[s.cd5_hd9_self, s.cd5_hd9_family, s.cd5_hd9_society].filter(Boolean).join(' | ') || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                            <p class="mb-1"><strong>• HĐ xây dựng cộng đồng lựa chọn:</strong> ${s.cd5_hd10_1 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                            <p><strong>• Báo cáo kết quả & kinh nghiệm:</strong> ${s.cd5_hd10_2 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
+                        </div>
+
+                        <div class="bg-emerald-50/70 p-3.5 rounded-xl border border-emerald-200">
+                            <p class="font-bold text-emerald-900">Tự đánh giá cuối Chủ đề 5: ${s.finalResultCd5 || 'Chưa chọn'}</p>
+                        </div>
+                    </div>
+
+                    <!-- BÀI LÀM CHỦ ĐỀ 4 -->
+                    <div class="space-y-3 text-sm pt-2">
+                        <div class="bg-blue-700 text-white px-4 py-2 rounded-xl font-bold text-xs uppercase tracking-wider">
+                            Phần B: Bài Thực Hành Chủ Đề 4 — Trách Nhiệm Với Gia Đình
+                        </div>
+
                         <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                            <h6 class="font-bold text-blue-700 mb-2">HOẠT ĐỘNG 4: Chăm sóc chu đáo</h6>
+                            <h6 class="font-bold text-blue-700 mb-1.5">CĐ4 - HĐ4: Chăm sóc chu đáo</h6>
                             <p class="mb-1"><strong>• Tình huống 1 (An):</strong> ${s.hd4_th1 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
                             <p class="mb-1"><strong>• Tình huống 2 (Phương):</strong> ${s.hd4_th2 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
                             <p class="mb-1"><strong>• Nội dung sắm vai:</strong> ${s.hd4_nv2 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
@@ -1060,7 +1712,7 @@
                         </div>
 
                         <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                            <h6 class="font-bold text-blue-700 mb-2">HOẠT ĐỘNG 5: Giải quyết vấn đề gia đình Hiền</h6>
+                            <h6 class="font-bold text-blue-700 mb-1.5">CĐ4 - HĐ5: Giải quyết vấn đề gia đình Hiền</h6>
                             <p class="mb-1"><strong>• Lời thoại Hiền:</strong> ${s.hd5_hien || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
                             <p class="mb-1"><strong>• Lời thoại Em Hiền:</strong> ${s.hd5_emhien || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
                             <p class="mb-1"><strong>• Lời thoại Mẹ:</strong> ${s.hd5_me || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
@@ -1068,28 +1720,27 @@
                         </div>
 
                         <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                            <h6 class="font-bold text-blue-700 mb-2">HOẠT ĐỘNG 6: Tổ chức cuộc sống gia đình</h6>
+                            <h6 class="font-bold text-blue-700 mb-1.5">CĐ4 - HĐ6: Tổ chức cuộc sống gia đình</h6>
                             <p class="mb-1"><strong>• Hoạt động lựa chọn:</strong> ${act6Text}</p>
                             <p><strong>• Báo cáo kết quả:</strong> ${s.hd6_report || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
                         </div>
 
                         <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                            <h6 class="font-bold text-blue-700 mb-2">HOẠT ĐỘNG 7: Phân tích chi tiêu & Lối sống</h6>
+                            <h6 class="font-bold text-blue-700 mb-1.5">CĐ4 - HĐ7: Phân tích chi tiêu & Lối sống</h6>
                             <p class="mb-1"><strong>• Thu nhập & Chi tiêu:</strong> ${s.hd7_1 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
                             <p class="mb-1"><strong>• Ảnh hưởng chi phí:</strong> ${s.hd7_2 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
                             <p><strong>• Đề xuất điều chỉnh:</strong> ${s.hd7_3 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
                         </div>
 
                         <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                            <h6 class="font-bold text-blue-700 mb-2">HOẠT ĐỘNG 8: Trách nhiệm người con</h6>
+                            <h6 class="font-bold text-blue-700 mb-1.5">CĐ4 - HĐ8: Trách nhiệm người con</h6>
                             <p class="mb-1"><strong>• Ý tưởng đề xuất:</strong> ${s.hd8_1 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
                             <p class="mb-1"><strong>• Kế hoạch trình bày:</strong> ${s.hd8_2 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
                             <p><strong>• Kết quả thực hiện:</strong> ${s.hd8_3 || '<span class="text-slate-400 italic">Chưa trả lời</span>'}</p>
                         </div>
 
-                        <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200">
-                            <h6 class="font-bold text-emerald-800 mb-1">ĐÁNH GIÁ CUỐI CHỦ ĐỀ (Học sinh tự đánh giá):</h6>
-                            <p class="font-bold text-emerald-900">Mức độ đạt được: ${s.finalResult || 'Chưa chọn'}</p>
+                        <div class="bg-emerald-50/70 p-3.5 rounded-xl border border-emerald-200">
+                            <p class="font-bold text-emerald-900">Tự đánh giá cuối Chủ đề 4: ${s.finalResult || 'Chưa chọn'}</p>
                         </div>
                     </div>
                 </div>
@@ -1104,7 +1755,7 @@
             const comment = document.getElementById('gradeCommentInput').value.trim();
 
             try {
-                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'giangnam146_submissions', docId);
+                const docRef = getSubmissionDocRef(docId);
                 await setDoc(docRef, {
                     teacherScore: score,
                     teacherComment: comment,
@@ -1113,7 +1764,10 @@
                 showToast("Đã lưu điểm và nhận xét lên đám mây!");
             } catch (err) {
                 console.error("Lỗi lưu điểm:", err);
-                showToast("Không thể lưu điểm. Vui lòng thử lại!", true);
+                if (err.code === 'permission-denied') {
+                    openConfigModal();
+                }
+                showToast("Không thể lưu điểm (" + (err.code || "lỗi") + "). Vui lòng kiểm tra quyền ghi Firestore!", true);
             }
         };
 
@@ -1122,10 +1776,28 @@
     </script>
 
     <script>
-        const tabs = ['hd4', 'hd5', 'hd6', 'hd7', 'hd8', 'eval'];
+        let currentTopic = 'cd5'; // Mặc định mở Chủ đề 5 vừa bổ sung (vẫn chuyển qua lại Chủ đề 4 dễ dàng)
+        const topicTabsConfig = {
+            cd4: [
+                { id: 'hd4', badge: '4', title: 'Chăm sóc chu đáo' },
+                { id: 'hd5', badge: '5', title: 'Giải quyết vấn đề' },
+                { id: 'hd6', badge: '6', title: 'Tổ chức cuộc sống' },
+                { id: 'hd7', badge: '7', title: 'Chi tiêu & Lối sống' },
+                { id: 'hd8', badge: '8', title: 'Trách nhiệm người con' },
+                { id: 'eval', badge: '✓', title: 'Đánh giá cuối chủ đề' }
+            ],
+            cd5: [
+                { id: 'cd5_hd1', badge: '1', title: 'Quan hệ & Giúp đỡ CĐ' },
+                { id: 'cd5_hd23', badge: '2-3', title: 'Đoàn kết & Quản lí DA' },
+                { id: 'cd5_hd67', badge: '6-7', title: 'Khám phá văn hoá' },
+                { id: 'cd5_hd8', badge: '8', title: 'Kế hoạch dự án nhân đạo' },
+                { id: 'cd5_hd910', badge: '9-10', title: 'Xây dựng cộng đồng' },
+                { id: 'cd5_eval', badge: '✓', title: 'Đánh giá cuối chủ đề 5' }
+            ]
+        };
         let currentTabIndex = 0;
 
-        // Danh sách 9 tiêu chí đánh giá cuối chủ đề (Trang 40)
+        // Danh sách 9 tiêu chí đánh giá cuối chủ đề 4 (Trang 40)
         const evaluationCriteria = [
             "Nêu được các việc làm thể hiện sự chủ động tham gia giải quyết những vấn đề nảy sinh trong gia đình.",
             "Nêu được những việc làm thể hiện vai trò, trách nhiệm của bản thân trong việc tổ chức cuộc sống gia đình.",
@@ -1138,7 +1810,23 @@
             "Thực hiện được trách nhiệm của người con đối với gia đình."
         ];
 
-        // Khởi tạo danh sách tiêu chí đánh giá
+        // Danh sách 12 tiêu chí đánh giá cuối chủ đề 5 (Trang 50)
+        const evaluationCriteriaCd5 = [
+            "Nêu được các biểu hiện chủ động và tự tin thiết lập các mối quan hệ xã hội.",
+            "Nêu được các biểu hiện sẵn sàng chia sẻ giúp đỡ cộng đồng.",
+            "Nêu được các hoạt động giáo dục tình đoàn kết dân tộc, hoà bình hữu nghị.",
+            "Xác định được các biện pháp quản lí dự án hoạt động tình nguyện nhân đạo.",
+            "Thể hiện được sự chủ động, tự tin trong thiết lập các mối quan hệ xã hội và sẵn sàng chia sẻ giúp đỡ cộng đồng.",
+            "Thực hiện được hoạt động khám phá các nền văn hoá khác nhau.",
+            "Thực hiện được hoạt động giáo dục tình đoàn kết dân tộc, hoà bình hữu nghị.",
+            "Thể hiện được sự hứng thú, ham hiểu biết khi khám phá các nền văn hoá khác nhau và thái độ tôn trọng sự khác biệt giữa các nền văn hoá.",
+            "Lập và thực hiện được kế hoạch dự án hoạt động tình nguyện nhân đạo.",
+            "Thực hiện được các biện pháp quản lí dự án hoạt động tình nguyện nhân đạo.",
+            "Đánh giá được ý nghĩa của hoạt động xã hội.",
+            "Tham gia được các hoạt động xây dựng cộng đồng nơi em sống."
+        ];
+
+        // Khởi tạo danh sách tiêu chí đánh giá cho cả 2 chủ đề
         function renderCriteria() {
             const container = document.getElementById('criteriaList');
             container.innerHTML = evaluationCriteria.map((text, idx) => `
@@ -1159,22 +1847,43 @@
                     </div>
                 </div>
             `).join('');
+
+            const container5 = document.getElementById('criteriaListCd5');
+            if (container5) {
+                container5.innerHTML = evaluationCriteriaCd5.map((text, idx) => `
+                    <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50 transition">
+                        <div class="flex items-start gap-2.5">
+                            <span class="text-teal-700 font-bold text-sm mt-0.5">–</span>
+                            <span class="text-sm text-slate-700 font-medium">${text}</span>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0 pl-5 sm:pl-0">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="crit5_${idx}" value="Đạt" onchange="checkAutoResultCd5(); updateProgress();" class="peer sr-only">
+                                <span class="px-3 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-500 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition">Đạt</span>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="crit5_${idx}" value="Chưa đạt" onchange="checkAutoResultCd5(); updateProgress();" class="peer sr-only">
+                                <span class="px-3 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-500 peer-checked:bg-rose-600 peer-checked:text-white peer-checked:border-rose-600 transition">Chưa đạt</span>
+                            </label>
+                        </div>
+                    </div>
+                `).join('');
+            }
         }
 
-        // Tự động gợi ý kết quả Đạt/Chưa đạt chung
-        function checkAutoResult() {
+        function checkAutoResultCd5() {
             let datCount = 0;
             let answeredCount = 0;
-            evaluationCriteria.forEach((_, idx) => {
-                const checked = document.querySelector(`input[name="crit_${idx}"]:checked`);
+            evaluationCriteriaCd5.forEach((_, idx) => {
+                const checked = document.querySelector(`input[name="crit5_${idx}"]:checked`);
                 if (checked) {
                     answeredCount++;
                     if (checked.value === 'Đạt') datCount++;
                 }
             });
             if (answeredCount > 0) {
-                const finalRadios = document.getElementsByName('finalResult');
-                if (datCount >= 7) {
+                const finalRadios = document.getElementsByName('finalResultCd5');
+                if (datCount >= 9) {
                     finalRadios[0].checked = true;
                 } else {
                     finalRadios[1].checked = true;
@@ -1182,14 +1891,57 @@
             }
         }
 
-        // Chuyển Tab
+        // Chuyển đổi giữa Chủ đề 4 và Chủ đề 5
+        function switchTopic(topicKey) {
+            currentTopic = topicKey;
+            const btn4 = document.getElementById('topic-btn-cd4');
+            const btn5 = document.getElementById('topic-btn-cd5');
+            const box4 = document.getElementById('topic-container-cd4');
+            const box5 = document.getElementById('topic-container-cd5');
+            const titleEl = document.getElementById('mainTopicTitle');
+            const badgeEl = document.getElementById('currentTopicBadge');
+
+            if (topicKey === 'cd4') {
+                btn4.className = "px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-blue-600 text-white shadow-sm";
+                btn5.className = "px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900";
+                box4.classList.remove('hidden');
+                box5.classList.add('hidden');
+                titleEl.textContent = "Phòng Thực Hành: Trách Nhiệm Với Gia Đình";
+                badgeEl.textContent = "Chủ đề 4 (Trang 38 - 40)";
+            } else {
+                btn5.className = "px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-teal-600 text-white shadow-sm";
+                btn4.className = "px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900";
+                box5.classList.remove('hidden');
+                box4.classList.add('hidden');
+                titleEl.textContent = "Phòng Thực Hành: Xây Dựng Cộng Đồng";
+                badgeEl.textContent = "Chủ đề 5 (Trang 41 - 50)";
+            }
+
+            renderTabNavigation();
+            switchTab(topicTabsConfig[topicKey][0].id);
+        }
+
+        function renderTabNavigation() {
+            const tabContainer = document.getElementById('tabContainer');
+            const items = topicTabsConfig[currentTopic];
+            tabContainer.innerHTML = items.map((item, idx) => `
+                <button onclick="switchTab('${item.id}')" id="btn-${item.id}" class="${idx === 0 ? 'tab-active' : 'tab-inactive'} whitespace-nowrap px-4 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 border border-slate-200/60">
+                    <span class="w-6 h-6 rounded-full ${item.badge === '✓' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-400 text-slate-900'} flex items-center justify-center text-xs font-bold">${item.badge}</span>
+                    ${item.title}
+                </button>
+            `).join('');
+        }
+        // Chuyển Tab trong chủ đề hiện tại
         function switchTab(tabId) {
-            currentTabIndex = tabs.indexOf(tabId);
+            const items = topicTabsConfig[currentTopic];
+            currentTabIndex = items.findIndex(item => item.id === tabId);
+            if (currentTabIndex === -1) currentTabIndex = 0;
             
-            tabs.forEach(t => {
-                const section = document.getElementById(`tab-${t}`);
-                const btn = document.getElementById(`btn-${t}`);
-                if (t === tabId) {
+            items.forEach(item => {
+                const section = document.getElementById(`tab-${item.id}`);
+                const btn = document.getElementById(`btn-${item.id}`);
+                if (!section || !btn) return;
+                if (item.id === tabId) {
                     section.classList.remove('hidden');
                     btn.classList.remove('tab-inactive');
                     btn.classList.add('tab-active');
@@ -1201,16 +1953,18 @@
             });
 
             document.getElementById('prevBtn').disabled = (currentTabIndex === 0);
-            document.getElementById('nextBtn').disabled = (currentTabIndex === tabs.length - 1);
+            document.getElementById('nextBtn').disabled = (currentTabIndex === items.length - 1);
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function prevTab() {
-            if (currentTabIndex > 0) switchTab(tabs[currentTabIndex - 1]);
+            const items = topicTabsConfig[currentTopic];
+            if (currentTabIndex > 0) switchTab(items[currentTabIndex - 1].id);
         }
 
         function nextTab() {
-            if (currentTabIndex < tabs.length - 1) switchTab(tabs[currentTabIndex + 1]);
+            const items = topicTabsConfig[currentTopic];
+            if (currentTabIndex < items.length - 1) switchTab(items[currentTabIndex + 1].id);
         }
 
         // Cập nhật thanh tiến độ
@@ -1242,10 +1996,70 @@
             if (txt) txt.innerText = `${percent}%`;
         }
 
-        // Tạo nội dung tổng hợp phiếu bài tập
+        // Tạo nội dung tổng hợp phiếu bài tập theo Chủ đề đang chọn
         function generateSummaryText() {
             const name = document.getElementById('studentName').value.trim() || "(Chưa nhập tên)";
             const cls = document.getElementById('studentClass').value.trim() || "(Chưa nhập lớp)";
+
+            if (currentTopic === 'cd5') {
+                const projRadio = document.querySelector('input[name="cd5_hd8_proj"]:checked')?.value || "";
+                const projOther = document.getElementById('cd5_hd8_other').value.trim();
+                const selectedProj = [projRadio, projOther].filter(Boolean).join(" - ") || "(Chưa chọn)";
+                const finalRes5 = document.querySelector('input[name="finalResultCd5"]:checked')?.value || "(Chưa đánh giá)";
+
+                let critDetails5 = evaluationCriteriaCd5.map((c, i) => {
+                    const val = document.querySelector(`input[name="crit5_${i}"]:checked`)?.value || "Chưa chọn";
+                    return `  + Tiêu chí ${i + 1}: [${val}] - ${c}`;
+                }).join('\n');
+
+                return `PHIẾU THỰC HÀNH CHỦ ĐỀ 5: XÂY DỰNG CỘNG ĐỒNG
+Họ và tên: ${name} | Lớp: ${cls}
+==================================================
+
+HOẠT ĐỘNG 1: THIẾT LẬP QUAN HỆ XÃ HỘI & GIÚP ĐỠ CỘNG ĐỒNG
+1. Chia sẻ thêm các biểu hiện: ${document.getElementById('cd5_hd1_1').value || "(Trống)"}
+2. Xác định biểu hiện trong các trường hợp:
+- Trường hợp 1 (Bạn Tuấn): ${document.getElementById('cd5_hd1_th1').value || "(Trống)"}
+- Trường hợp 2 (Bạn Minh & Tiến): ${document.getElementById('cd5_hd1_th2').value || "(Trống)"}
+3. Việc làm bản thân đã thể hiện: ${document.getElementById('cd5_hd1_3').value || "(Trống)"}
+
+--------------------------------------------------
+HOẠT ĐỘNG 2 & 3: ĐOÀN KẾT DÂN TỘC, HOÀ BÌNH & QUẢN LÍ DỰ ÁN TÌNH NGUYỆN
+- Hoạt động giáo dục đoàn kết, hoà bình đã biết: ${document.getElementById('cd5_hd2_1').value || "(Trống)"}
+- Đề xuất hoạt động phù hợp HS THPT: ${document.getElementById('cd5_hd2_2').value || "(Trống)"}
+- Cách quản lí dự án tình nguyện đã biết: ${document.getElementById('cd5_hd3_1').value || "(Trống)"}
+- Các bước quản lí dự án hiệu quả: ${document.getElementById('cd5_hd3_2').value || "(Trống)"}
+
+--------------------------------------------------
+HOẠT ĐỘNG 6 & 7: KHÁM PHÁ CÁC NỀN VĂN HOÁ & HOẠT ĐỘNG HỮU NGHỊ
+- Sự hứng thú khám phá các nền văn hoá: ${document.getElementById('cd5_hd6_1').value || "(Trống)"}
+- Bài thuyết trình tôn trọng khác biệt văn hoá: ${document.getElementById('cd5_hd6_2').value || "(Trống)"}
+- Thiết kế hoạt động đoàn kết, hoà bình, hữu nghị: ${document.getElementById('cd5_hd7_1').value || "(Trống)"}
+- Báo cáo kết quả thực hiện: ${document.getElementById('cd5_hd7_2').value || "(Trống)"}
+
+--------------------------------------------------
+HOẠT ĐỘNG 8: KẾ HOẠCH DỰ ÁN TÌNH NGUYỆN NHÂN ĐẠO & QUẢN LÍ DỰ ÁN
+- Tên dự án lựa chọn: ${selectedProj}
+- Bối cảnh & Đối tượng hưởng lợi: ${document.getElementById('cd5_hd8_context').value || "(Trống)"}
+- Mục tiêu dự án: ${document.getElementById('cd5_hd8_goal').value || "(Trống)"}
+- Nội dung & Tiến độ công việc: ${document.getElementById('cd5_hd8_content').value || "(Trống)"}
+- Phân công quản lí & Kết quả đạt được: ${document.getElementById('cd5_hd8_manage').value || "(Trống)"}
+
+--------------------------------------------------
+HOẠT ĐỘNG 9 & 10: Ý NGHĨA HĐ XÃ HỘI & XÂY DỰNG CỘNG ĐỒNG ĐỊA PHƯƠNG
+- Ý nghĩa đối với bản thân: ${document.getElementById('cd5_hd9_self').value || "(Trống)"}
+- Ý nghĩa đối với gia đình: ${document.getElementById('cd5_hd9_family').value || "(Trống)"}
+- Ý nghĩa đối với xã hội: ${document.getElementById('cd5_hd9_society').value || "(Trống)"}
+- Hoạt động xây dựng cộng đồng lựa chọn: ${document.getElementById('cd5_hd10_1').value || "(Trống)"}
+- Báo cáo kết quả & kinh nghiệm: ${document.getElementById('cd5_hd10_2').value || "(Trống)"}
+
+--------------------------------------------------
+ĐÁNH GIÁ CUỐI CHỦ ĐỀ 5
+${critDetails5}
+=> MỨC ĐỘ ĐẠT ĐƯỢC CHUNG CHỦ ĐỀ 5: ${finalRes5.toUpperCase()}
+`;
+            }
+
             const hd6Choice = document.querySelector('input[name="hd6_choice"]:checked')?.value || "";
             const hd6Other = document.getElementById('hd6_other').value.trim();
             const selectedAct6 = [hd6Choice, hd6Other].filter(Boolean).join(" - ") || "(Chưa chọn)";
@@ -1326,7 +2140,7 @@ ${critDetails}
         // Khởi chạy ban đầu
         window.onload = function() {
             renderCriteria();
-            switchTab('hd4');
+            switchTopic('cd5');
         };
     </script>
 </body>
