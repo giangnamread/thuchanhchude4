@@ -80,7 +80,7 @@
         <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
                 <span id="syncIndicator" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                <span id="syncStatusText">Đang kết nối hệ thống lưu trữ đám mây (Mã lớp: <strong>giangnam146</strong>)...</span>
+                <span id="syncStatusText">Đang kết nối tới dự án <strong>giangnam146-8081e</strong> (Phòng: <strong>giangnam146</strong>)...</span>
             </div>
             <div class="flex items-center gap-3">
                 <span id="loadedStudentBanner" class="hidden bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded border border-emerald-500/30 font-medium"></span>
@@ -1095,20 +1095,17 @@ service cloud.firestore {
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Phân biệt môi trường nhúng và môi trường ngoài (GitHub Pages / file cục bộ)
-        const isEmbeddedEnv = typeof __firebase_config !== 'undefined';
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'giangnam146';
+        // Cấu hình trực tiếp vào dự án Firebase giangnam146-8081e
+        const TARGET_PROJECT_ID = "giangnam146-8081e";
+        const appId = 'giangnam146';
         let runtimeApiKey = "";
 
         function buildFirebaseConfig() {
-            if (isEmbeddedEnv) {
-                return JSON.parse(__firebase_config);
-            }
             return {
                 apiKey: runtimeApiKey || "AIzaSyGiangnam146PublicClientKey",
-                authDomain: "giangnam146-8081e.firebaseapp.com",
-                projectId: "giangnam146-8081e",
-                storageBucket: "giangnam146-8081e.appspot.com",
+                authDomain: `${TARGET_PROJECT_ID}.firebaseapp.com`,
+                projectId: TARGET_PROJECT_ID,
+                storageBucket: `${TARGET_PROJECT_ID}.appspot.com`,
                 appId: "1:8081:web:giangnam146"
             };
         }
@@ -1123,7 +1120,7 @@ service cloud.firestore {
 
         function initFirebaseInstance() {
             try {
-                const instanceName = "app_" + Date.now();
+                const instanceName = "giangnam146_" + Date.now();
                 app = initializeApp(buildFirebaseConfig(), instanceName);
                 auth = getAuth(app);
                 db = getFirestore(app);
@@ -1134,18 +1131,12 @@ service cloud.firestore {
 
         initFirebaseInstance();
 
-        // Lấy đúng đường dẫn Collection theo cấu trúc đã tạo trên Firebase (submissions/giangnam/students)
+        // Lưu trực tiếp vào đường dẫn submissions/giangnam/students trên dự án giangnam146-8081e
         function getSubmissionsCollectionRef() {
-            if (isEmbeddedEnv) {
-                return collection(db, 'artifacts', appId, 'public', 'data', 'giangnam146_submissions');
-            }
             return collection(db, 'submissions', 'giangnam', 'students');
         }
 
         function getSubmissionDocRef(docId) {
-            if (isEmbeddedEnv) {
-                return doc(db, 'artifacts', appId, 'public', 'data', 'giangnam146_submissions', docId);
-            }
             return doc(db, 'submissions', 'giangnam', 'students', docId);
         }
 
@@ -1158,6 +1149,7 @@ service cloud.firestore {
         window.applyCustomApiKey = async function() {
             runtimeApiKey = document.getElementById('customApiKeyInput').value.trim();
             currentUser = null;
+            authPromise = null;
             isListenerAttached = false;
             if (unsubscribeSnapshot) {
                 unsubscribeSnapshot();
@@ -1165,7 +1157,7 @@ service cloud.firestore {
             }
             initFirebaseInstance();
             closeConfigModal();
-            showToast("Đang kết nối lại với cấu hình mới...");
+            showToast("Đang kết nối lại tới dự án giangnam146-8081e...");
             await initCloudSync();
         };
 
@@ -1182,15 +1174,88 @@ service cloud.firestore {
             window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 4000);
         };
 
-        // Đảm bảo xác thực xong trước khi thao tác dữ liệu (RULE 3)
+        // Xác thực an toàn với dự án giangnam146-8081e
         async function ensureAuthenticated() {
             if (currentUser) return currentUser;
             if (!auth) return null;
             if (!authPromise) {
                 authPromise = (async () => {
                     try {
-                        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                        const cred = await signInAnonymously(auth);
+                        currentUser = cred.user;
+                    } catch (err) {
+                        console.warn("Sử dụng chế độ truy cập công khai tới giangnam146-8081e:", err.code || err.message);
+                        currentUser = { uid: 'public_client_' + Date.now(), isFallback: true };
+                    }
+                    return currentUser;
+                })();
+            }
+            return authPromise;
+        }
+
+        // Lắng nghe dữ liệu thời gian thực từ dự án giangnam146-8081e
+        async function initCloudSync() {
+            const indicator = document.getElementById('syncIndicator');
+            const statusText = document.getElementById('syncStatusText');
+
+            if (!db) {
+                if (indicator) indicator.className = 'w-2 h-2 rounded-full bg-rose-500';
+                if (statusText) statusText.innerHTML = 'Chưa khởi tạo được kết nối tới <strong>giangnam146-8081e</strong>.';
+                return;
+            }
+
+            if (indicator) indicator.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+            if (statusText) statusText.innerHTML = 'Đang đồng bộ dữ liệu từ <strong>giangnam146-8081e</strong>...';
+
+            await ensureAuthenticated();
+
+            if (unsubscribeSnapshot) {
+                unsubscribeSnapshot();
+                unsubscribeSnapshot = null;
+            }
+
+            try {
+                const colRef = getSubmissionsCollectionRef();
+                isListenerAttached = true;
+                unsubscribeSnapshot = onSnapshot(colRef, (snapshot) => {
+                    allSubmissions = snapshot.docs.map(d => ({ id: d.id, ...d.data() }))
+                        .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+                    const badge = document.getElementById('submissionCountBadge');
+                    if (badge) badge.textContent = allSubmissions.length;
+
+                    if (indicator) indicator.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                    if (statusText) {
+                        statusText.innerHTML = `Đã kết nối <strong>giangnam146-8081e</strong> (<strong>${allSubmissions.length}</strong> bài nộp) • Kho: <strong>submissions/giangnam</strong>`;
+                    }
+
+                    // Cập nhật lại các modal nếu đang mở
+                    if (!document.getElementById('loadWorkModal').classList.contains('hidden')) {
+                        renderStudentPickList();
+                    }
+                    if (!document.getElementById('teacherModal').classList.contains('hidden')) {
+                        renderTeacherList();
+                        if (selectedTeacherDocId) {
+                            renderTeacherDetail(selectedTeacherDocId);
+                        }
+                    }
+                }, (err) => {
+                    console.error("Lỗi đồng bộ onSnapshot:", err);
+                    isListenerAttached = false;
+                    if (indicator) indicator.className = 'w-2 h-2 rounded-full bg-rose-500';
+                    if (statusText) {
+                        statusText.innerHTML = `Lỗi kết nối <strong>giangnam146-8081e</strong> (<strong>${err.code || 'lỗi mạng'}</strong>). Bấm <u>Cấu hình kết nối</u> để kiểm tra.`;
+                    }
+                    if (err.code === 'permission-denied') {
+                        showToast("Firestore trên giangnam146-8081e đang chặn quyền ghi (permission-denied). Hãy bật allow read, write: if true; trong tab Rules!", true);
+                    }
+                });
+            } catch (err) {
+                console.error("Lỗi thiết lập listener:", err);
+                isListenerAttached = false;
+            }
+        }
+
         // Thu thập toàn bộ dữ liệu hiện tại trên form (cả Chủ đề 4 và Chủ đề 5)
         function collectFormData() {
             const criteriaResults = evaluationCriteria.map((_, idx) => {
@@ -1380,6 +1445,7 @@ service cloud.firestore {
                 studentId: docId,
                 studentName: name,
                 studentClass: cls,
+                project_id: TARGET_PROJECT_ID,
                 class_code: 'giangnam146',
                 storagePath: `submissions/giangnam/students/${docId}`,
                 savedTabs: savedTabs,
@@ -1393,26 +1459,33 @@ service cloud.firestore {
             };
 
             try {
+                // Đảm bảo document cha submissions/giangnam tồn tại để hiển thị rõ trên Firebase Console
+                await setDoc(doc(db, 'submissions', 'giangnam'), {
+                    class_name: 'giangnam146',
+                    project_id: TARGET_PROJECT_ID,
+                    lastUpdatedAt: Date.now()
+                }, { merge: true });
+
                 const docRef = getSubmissionDocRef(docId);
                 await setDoc(docRef, payload, { merge: true });
                 
                 const banner = document.getElementById('loadedStudentBanner');
                 if (banner) {
                     banner.classList.remove('hidden');
-                    banner.textContent = `Mã lưu cố định: ${docId}`;
+                    banner.textContent = `Đã lưu tại giangnam146-8081e: ${docId}`;
                 }
                 document.getElementById('syncIndicator').className = 'w-2 h-2 rounded-full bg-emerald-400';
-                document.getElementById('syncStatusText').innerHTML = `Đã lưu cố định: <strong>${docId}</strong> • Phòng: <strong>giangnam146</strong>`;
-                if (statusEl) statusEl.textContent = `✓ Đã lưu vĩnh viễn (${docId}) lúc ${new Date().toLocaleTimeString('vi-VN')}`;
-                showToast(`Đã lưu bài của ${name} (${cls}) vào địa chỉ riêng cố định trên đám mây!`);
+                document.getElementById('syncStatusText').innerHTML = `Đã lưu vào <strong>giangnam146-8081e</strong> • Mã HS: <strong>${docId}</strong>`;
+                if (statusEl) statusEl.textContent = `✓ Đã lưu vào giangnam146-8081e (${docId}) lúc ${new Date().toLocaleTimeString('vi-VN')}`;
+                showToast(`Đã lưu bài của ${name} (${cls}) trực tiếp vào dự án giangnam146-8081e!`);
             } catch (err) {
                 console.error("Lỗi lưu bài:", err);
                 if (statusEl) statusEl.textContent = "Lỗi quyền ghi!";
                 if (err.code === 'permission-denied') {
                     openConfigModal();
-                    showToast("Firestore đang khoá quyền ghi (permission-denied). Hãy bật allow read, write: if true; trong tab Rules!", true);
+                    showToast("Firestore giangnam146-8081e đang khoá quyền ghi (permission-denied). Hãy bật allow read, write: if true; trong tab Rules!", true);
                 } else {
-                    showToast("Lỗi kết nối đám mây (" + (err.code || "network") + ").", true);
+                    showToast("Lỗi kết nối giangnam146-8081e (" + (err.code || "network") + ").", true);
                 }
             }
         };
@@ -1491,9 +1564,16 @@ service cloud.firestore {
         };
 
         // Modal tải lại bài
-        window.openLoadWorkModal = function() {
-            renderStudentPickList();
+        window.openLoadWorkModal = async function() {
+            const container = document.getElementById('studentPickList');
+            if (container) {
+                container.innerHTML = `<p class="text-center text-slate-500 text-sm py-6">Đang đồng bộ danh sách bài từ đám mây...</p>`;
+            }
             document.getElementById('loadWorkModal').classList.remove('hidden');
+            if (!isListenerAttached) {
+                await initCloudSync();
+            }
+            renderStudentPickList();
         };
         window.closeLoadWorkModal = function() {
             document.getElementById('loadWorkModal').classList.add('hidden');
