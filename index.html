@@ -1090,7 +1090,7 @@
         }
 
         function openConfigModal() {
-            const savedKey = window._customFirebaseApiKey || '';
+            const savedKey = window._customFirebaseApiKey || localStorage.getItem('giangnam146_fb_apikey') || '';
             const inp = document.getElementById('customApiKeyInput');
             if (inp) inp.value = savedKey;
             document.getElementById('configModal').classList.remove('hidden');
@@ -1100,6 +1100,10 @@
         function saveCustomConfig() {
             const val = document.getElementById('customApiKeyInput')?.value.trim() || '';
             window._customFirebaseApiKey = val;
+            try {
+                if (val) localStorage.setItem('giangnam146_fb_apikey', val);
+                else localStorage.removeItem('giangnam146_fb_apikey');
+            } catch (_) {}
             closeConfigModal();
             if (typeof window.initCloudSync === 'function') window.initCloudSync();
             showToast('Đã cập nhật cấu hình kết nối Firebase!');
@@ -1113,7 +1117,7 @@
 
     <!-- Kết nối Cloud Firestore (Dự án: giangnam146-8081e) -->
     <script type="module">
-        import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, collection, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
@@ -1134,7 +1138,11 @@
                 } catch (e) {}
             }
             const cfg = { ...defaultProjectConfig };
-            if (window._customFirebaseApiKey) cfg.apiKey = window._customFirebaseApiKey;
+            let savedKey = window._customFirebaseApiKey || '';
+            if (!savedKey) {
+                try { savedKey = localStorage.getItem('giangnam146_fb_apikey') || ''; } catch (_) {}
+            }
+            if (savedKey) cfg.apiKey = savedKey;
             return cfg;
         }
 
@@ -1182,13 +1190,19 @@
 
         async function initCloudSync() {
             try {
-                const existing = getApps();
-                for (const a of existing) {
-                    await deleteApp(a);
+                const cfg = getActiveConfig();
+                let app;
+                try {
+                    app = getApps().length ? getApp() : initializeApp(cfg);
+                } catch (initErr) {
+                    // Fallback nếu SDK yêu cầu apiKey khi chưa cấu hình
+                    app = getApps().length
+                        ? getApp()
+                        : initializeApp({ ...defaultProjectConfig, apiKey: cfg.apiKey || "AIzaSyDummyKeyForPublicFirestore" });
                 }
-                const app = initializeApp(getActiveConfig());
+
                 db = getFirestore(app);
-                auth = getAuth(app);
+                try { auth = getAuth(app); } catch (_) { auth = null; }
 
                 await ensureAuthenticated();
                 updateCloudBadge(true, 'Đã đồng bộ: giangnam146-8081e');
@@ -1205,6 +1219,7 @@
 
                     const badgeCount = document.getElementById('submissionBadgeCount');
                     if (badgeCount) badgeCount.textContent = list.length;
+                    updateCloudBadge(true, 'Đã đồng bộ: giangnam146-8081e');
 
                     if (!document.getElementById('savedListModal').classList.contains('hidden')) renderSavedList();
                     if (!document.getElementById('teacherModal').classList.contains('hidden')) renderTeacherList();
