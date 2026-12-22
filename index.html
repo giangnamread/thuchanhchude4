@@ -78,10 +78,6 @@
                     class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold border border-slate-200 transition cursor-pointer">
                     + Học sinh mới
                 </button>
-                <button type="button" onclick="openConfigModal()"
-                    class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium border border-slate-200 transition cursor-pointer" title="Cấu hình API Key Firebase">
-                    ⚙ Cấu hình
-                </button>
             </div>
         </div>
     </div>
@@ -651,29 +647,6 @@
         </div>
     </div>
 
-    <!-- Modal Cấu hình API Key Firebase -->
-    <div id="configModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 p-5 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-                <h3 class="font-bold text-base text-slate-900">Cấu hình kết nối Firebase (giangnam146-8081e)</h3>
-                <button type="button" onclick="closeConfigModal()" class="text-slate-400 hover:text-slate-700 font-bold cursor-pointer">✕</button>
-            </div>
-            <div class="text-xs text-slate-600 space-y-1.5 bg-amber-50 border border-amber-200 rounded-xl p-3">
-                <p class="font-bold text-amber-900">Lưu ý nếu gặp lỗi quyền ghi (permission-denied):</p>
-                <p>Mở Firebase Console → <b>Firestore Database → Rules</b> → Đặt <code>allow read, write: if true;</code> rồi nhấn <b>Publish</b>.</p>
-            </div>
-            <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Firebase Web API Key (tuỳ chọn):</label>
-                <input type="text" id="customApiKeyInput" placeholder="AIzaSy..."
-                    class="w-full rounded-xl border border-slate-300 p-2.5 text-sm font-mono">
-            </div>
-            <div class="flex justify-end gap-2">
-                <button type="button" onclick="closeConfigModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 cursor-pointer">Đóng</button>
-                <button type="button" onclick="saveCustomConfig()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold cursor-pointer">Lưu & Kết nối lại</button>
-            </div>
-        </div>
-    </div>
-
     <!-- Toast Notification -->
     <div id="toastBox" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2.5">
         <span id="toastIcon" class="text-emerald-400 font-bold">✓</span>
@@ -978,7 +951,7 @@
 
         function resetForNewStudent() {
             document.querySelectorAll('textarea, input[type="text"], select').forEach(el => {
-                if (el.id !== 'teacherSearchInput' && el.id !== 'customApiKeyInput') el.value = '';
+                if (el.id !== 'teacherSearchInput') el.value = '';
             });
             document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
             updateProgress();
@@ -1089,26 +1062,6 @@
             if (found) applySubmissionToForm(found);
         }
 
-        function openConfigModal() {
-            const savedKey = window._customFirebaseApiKey || localStorage.getItem('giangnam146_fb_apikey') || '';
-            const inp = document.getElementById('customApiKeyInput');
-            if (inp) inp.value = savedKey;
-            document.getElementById('configModal').classList.remove('hidden');
-        }
-        function closeConfigModal() { document.getElementById('configModal').classList.add('hidden'); }
-
-        function saveCustomConfig() {
-            const val = document.getElementById('customApiKeyInput')?.value.trim() || '';
-            window._customFirebaseApiKey = val;
-            try {
-                if (val) localStorage.setItem('giangnam146_fb_apikey', val);
-                else localStorage.removeItem('giangnam146_fb_apikey');
-            } catch (_) {}
-            closeConfigModal();
-            if (typeof window.initCloudSync === 'function') window.initCloudSync();
-            showToast('Đã cập nhật cấu hình kết nối Firebase!');
-        }
-
         // Khởi chạy giao diện ngay lập tức
         renderCriteria();
         switchTopic('cd5');
@@ -1137,13 +1090,7 @@
                     return JSON.parse(__firebase_config);
                 } catch (e) {}
             }
-            const cfg = { ...defaultProjectConfig };
-            let savedKey = window._customFirebaseApiKey || '';
-            if (!savedKey) {
-                try { savedKey = localStorage.getItem('giangnam146_fb_apikey') || ''; } catch (_) {}
-            }
-            if (savedKey) cfg.apiKey = savedKey;
-            return cfg;
+            return { ...defaultProjectConfig };
         }
 
         function getStudentsCollectionRef() {
@@ -1195,10 +1142,9 @@
                 try {
                     app = getApps().length ? getApp() : initializeApp(cfg);
                 } catch (initErr) {
-                    // Fallback nếu SDK yêu cầu apiKey khi chưa cấu hình
                     app = getApps().length
                         ? getApp()
-                        : initializeApp({ ...defaultProjectConfig, apiKey: cfg.apiKey || "AIzaSyDummyKeyForPublicFirestore" });
+                        : initializeApp({ ...defaultProjectConfig, apiKey: "AIzaSyDummyKeyForPublicFirestore" });
                 }
 
                 db = getFirestore(app);
